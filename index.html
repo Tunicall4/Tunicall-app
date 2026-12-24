@@ -1,61 +1,26 @@
- <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0867ED">
 <title>TuniCall</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8f9ff;color:#142b55;padding-bottom:110px}
-.app{max-width:500px;margin:auto;padding:18px 16px}
-/* 1 - الفوق يبقى هكا، والاسم ديما TuniCall */
-.header{display:flex;justify-content:space-between;align-items:center;margin:4px 0 22px;direction:ltr}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8f9ff;color:#142b55}
+.app{max-width:500px;margin:auto;padding:18px 16px 20px}
+.header{display:flex;justify-content:space-between;align-items:center;margin:4px 0 20px}
 .logo{display:flex;align-items:center;gap:10px}
-.logoIcon{width:60px;height:60px;border-radius:18px;background:linear-gradient(180deg,#2E9BFF,#0867ED);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px #0867ed33}
-.logoIcon svg{width:34px;height:34px}
-.logo h1{font-size:34px;margin:0;color:#142e60;direction:ltr}.logo h1 span{color:#0867ed}
-.lang{border:1px solid #e7e9f3;background:#fff;border-radius:30px;padding:10px 14px;font-size:14px;font-weight:bold}
-/* 2 - البحث: شعار واحد برك - الزر الأزرق اللي فيه تليفون */
-.search{display:flex;align-items:center;background:#fff;border:1px solid #e8eaf4;border-radius:32px;padding:8px 8px 8px 16px;height:84px;box-shadow:0 4px 14px #23375e0c;direction:ltr}
-.search input{flex:1;min-width:0;border:0;outline:0;background:none;padding:10px;font-size:17px;text-align:left}
-.searchBtn{width:62px;height:62px;border:0;border-radius:50%;background:linear-gradient(180deg,#2E9BFF,#0867ED);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px #0867ed33;flex-shrink:0}
-.actions{display:flex;gap:12px;margin:18px 0 26px}
-.action{flex:1;min-height:74px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:bold;border:0}
+.logoIcon{width:62px;height:62px;border-radius:20px;background:linear-gradient(180deg,#2E9BFF,#0867ED);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px #0867ed33}
+.logoIcon svg{width:36px;height:36px}
+.logo h1{font-size:38px;margin:0;color:#142e60;letter-spacing:-1px}.logo h1 span{color:#0867ed}
+.lang{border:1px solid #e7e9f3;background:#fff;border-radius:30px;padding:10px 14px;font-size:14px;font-weight:bold;display:flex;gap:6px;align-items:center}
+.search{display:flex;align-items:center;background:#fff;border:1px solid #e8eaf4;border-radius:32px;padding:8px 8px 8px 16px;height:84px;box-shadow:0 4px 14px #23375e0c}
+.searchIcon{font-size:26px;color:#142b55}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;padding:10px;font-size:17px}
+.searchBtn{width:62px;height:62px;border:0;border-radius:50%;background:linear-gradient(180deg,#2E9BFF,#0867ED);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.actions{display:flex;gap:12px;margin:18px 0 24px}
+.action{flex:1;min-height:72px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:bold;border:0}
 .whatsapp{background:#e2f8ed;color:#087c4c}.report{background:#ffe8ee;color:#d51c48}
-.resultCard{background:#fff;border-radius:22px;padding:18px;margin-bottom:16px;border:1px solid #edf0f7;text-align:center;line-height:1.9}
-.badge{display:inline-block;padding:6px 14px;border-radius:30px;background:#eef2f7;color:#42516a;font-weight:bold;font-size:13px}
-.historyItem{display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:13px;margin-bottom:9px;border:1px solid #edf0f7}
-.avatar{width:62px;height:62px;border-radius:50%;background:#e8efff;display:flex;align-items:center;justify-content:center}
-.details{flex:1}.details strong{font-size:18px;display:block}.details small{color:#7c8aa5}
-.empty{background:#fff;border-radius:22px;padding:26px;text-align:center;color:#8390a7;line-height:1.9}
-/* 3 - زر الكلافيي فخم على اليمين */
-.fab{position:fixed;bottom:92px;right:16px;width:64px;height:64px;border-radius:50%;border:0;background:linear-gradient(180deg,#1a3a6b,#0b1f3a);color:#fff;z-index:6;box-shadow:0 12px 24px #0b1f3a55;display:flex;align-items:center;justify-content:center}
-.fab svg{width:28px;height:28px}
-.bottomNav{position:fixed;bottom:0;left:0;right:0;height:76px;background:#fff;border-top:1px solid #edf0f7;display:flex;justify-content:space-around;align-items:center;max-width:500px;margin:auto;z-index:5}
-.navBtn{flex:1;border:0;background:none;color:#7b869e;font-size:14px;font-weight:bold;display:flex;flex-direction:column;gap:4px;align-items:center}
-.navBtn.active{color:#0867ed}.navBtn svg{width:24px;height:24px}
-.keypad{display:none;position:fixed;z-index:7;left:0;right:0;bottom:0;margin:auto;max-width:500px;background:#fff;border-radius:28px 28px 0 0;padding:12px 15px 16px;box-shadow:0 -5px 25px #0002}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.key{height:60px;border:0;border-radius:40px;background:#f0f1fa;font-size:26px}.key small{font-size:10px;display:block}
-.keyBottom{display:flex;gap:10px;margin-top:10px}.delete{flex:1;height:56px;border:0;border-radius:40px;background:#f0f1fa;font-size:24px}.call{flex:1.1;height:56px;border:0;border-radius:40px;background:#08bd69;color:#fff;font-size:26px}
-.hideBtn{width:100%;border:0;background:#f0f1fa;padding:10px;border-radius:20px;margin-bottom:10px;font-weight:bold}
-</style>
-</head>
-<body>
-<main class="app">
-<header class="header">
-<div class="logo"><div class="logoIcon"><svg viewBox="0 0 24 24" fill="white"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div><h1>Tuni<span>Call</span></h1></div>
-<select class="lang" id="lang" onchange="setLanguage(this.value)"><option value="ar">🌐 العربية</option><option value="en">🌐 EN</option><option value="fr">🌐 FR</option></select>
-</header>
-<div class="search"><input id="number" type="tel" placeholder="Search a phone number..." inputmode="tel"><button class="searchBtn" onclick="searchNumber()"><svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></button></div>
-<div class="actions">
-<button class="action whatsapp" onclick="openWhatsApp()">🟢 <span data-t="whatsapp">افتح واتساب</span></button>
-<button class="action report" onclick="reportNumber()">⚠️ <span data-t="report">رقم التقرير</span></button>
-</div>
-<div id="result"></div>
-<div style="display:flex;justify-content:space-between;align-items:center;margin:0 2px 14px"><h2 style="font-size:19px;margin:0">◷ <span data-t="recent">عمليات البحث الأخيرة</span></h2><button onclick="showHistory()" style="border:0;background:none;color:#0867ed">عرض الكل ›</button></div>
-<div id="history"></div>
-</main>
-<button class="fab" onclick="showKeypad()"><svg viewBox="0 0 24 24" fill="white"><circle cx="5" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="19" cy="5" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="19" cy="19" r="1.8"/></svg></button>
-<nav class="bottomNav">
-<button class="navBtn active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-6v-6H9v6H3v-9H0z"/></svg><span data-t="home">الرئيسية</span></button>
-<button class="navBtn" onclick="showHistory()"><svg viewBox="0 0 24
+.section{display:flex;justify-content:space-between;align-items:center;margin:0 2px 14px}
+.section h2{font-size:20px;margin:0}
+.seeAll{border:0;background:none;color:#0867ed;font-size:14px;font-weight:bold}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:12px;margin-bottom:9px;border:1px solid #edf0f
