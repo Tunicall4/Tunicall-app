@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -58,35 +58,4 @@
 <button class="fab" onclick="showKeypad()"><svg viewBox="0 0 24 24" fill="white"><circle cx="5" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="19" cy="5" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="19" cy="19" r="1.8"/></svg></button>
 <nav class="bottomNav">
 <button class="navBtn active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-6v-6H9v6H3v-9H0z"/></svg><span data-t="home">الرئيسية</span></button>
-<button class="navBtn" onclick="showHistory()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span data-t="history">السجل</span></button>
-<button class="navBtn" onclick="about()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/></svg><span data-t="about">حول</span></button>
-</nav>
-<div class="keypad" id="keypad">
-<button class="hideBtn" onclick="hideKeypad()">🔽 اخفي لوحة المفاتيح</button>
-<div class="keys">
-<button class="key" onclick="add('1')">1</button><button class="key" onclick="add('2')">2<small>ABC</small></button><button class="key" onclick="add('3')">3<small>DEF</small></button>
-<button class="key" onclick="add('4')">4<small>GHI</small></button><button class="key" onclick="add('5')">5<small>JKL</small></button><button class="key" onclick="add('6')">6<small>MNO</small></button>
-<button class="key" onclick="add('7')">7<small>PQRS</small></button><button class="key" onclick="add('8')">8<small>TUV</small></button><button class="key" onclick="add('9')">9<small>WXYZ</small></button>
-<button class="key" onclick="add('*')">*</button><button class="key" onclick="add('0')">0<small>+</small></button><button class="key" onclick="add('#')">#</button>
-</div>
-<div class="keyBottom"><button class="delete" onclick="removeLast()">⌫</button><button class="call" onclick="searchNumber()">☎</button></div>
-</div>
-<script>
-let lang=localStorage.getItem("tc_lang")||"ar";const input=document.getElementById("number");
-const words={ar:{whatsapp:"افتح واتساب",report:"رقم التقرير",recent:"عمليات البحث الأخيرة",home:"الرئيسية",history:"السجل",about:"حول",empty:"مازال ما عندك حتى بحث",empty2:"ابحث عن رقم باش تظهر النتائج هنا",unknown:"رقم غير معروف",noinfo:"لا توجد معلومات موثوقة - قاعدة البيانات مازالت فارغة.",enter:"اكتب رقم هاتف أولاً",confirm:"هل تريد الإبلاغ عن هذا الرقم؟",aboutText:"TuniCall يساعدك تعرف شكون يتصل بيك."},en:{whatsapp:"Open WhatsApp",report:"Report Number",recent:"Recent Searches",home:"Home",history:"History",about:"About",empty:"No searches yet",empty2:"Search a number",unknown:"Unknown number",noinfo:"No verified info yet.",enter:"Enter a number first",confirm:"Report this number?",aboutText:"TuniCall helps identify callers."},fr:{whatsapp:"Ouvrir WhatsApp",report:"Signaler",recent:"Recherches récentes",home:"Accueil",history:"Historique",about:"À propos",empty:"Aucune recherche",empty2:"Recherchez un numéro",unknown:"Numéro inconnu",noinfo:"Aucune info vérifiée.",enter:"Entrez un numéro",confirm:"Signaler ?",aboutText:"TuniCall identifie les appelants."}};
-function showKeypad(){document.getElementById("keypad").style.display="block";}
-function hideKeypad(){document.getElementById("keypad").style.display="none";}
-function add(v){input.value+=v;}
-function removeLast(){input.value=input.value.slice(0,-1);}
-function getH(){try{return JSON.parse(localStorage.getItem("tc_history")||"[]")}catch(e){return[]}}
-function searchNumber(){let raw=input.value.trim();if(!raw){alert(words[lang].enter);return}let clean=raw.replace(/[^\d+]/g,"");let h=getH().filter(x=>x.number!==clean);h.unshift({number:clean});localStorage.setItem("tc_history",JSON.stringify(h.slice(0,30)));document.getElementById("result").innerHTML=`<div class="resultCard"><div style="font-size:22px;font-weight:bold" dir="ltr">${clean}</div><span class="badge">${words[lang].unknown}</span><br><small>${words[lang].noinfo}</small></div>`;hideKeypad();renderHistory();}
-function renderHistory(){let h=getH();let box=document.getElementById("history");if(!h.length){box.innerHTML=`<div class="empty">☎<br><b>${words[lang].empty}</b><br>${words[lang].empty2}</div>`;return}box.innerHTML=h.slice(0,10).map(i=>`<div class="historyItem"><div class="avatar">☎</div><div class="details"><strong dir="ltr">${i.number}</strong><small>${words[lang].unknown}</small></div></div>`).join("");}
-function openWhatsApp(){let n=input.value.replace(/\D/g,"");if(!n)return alert(words[lang].enter);window.open("https://wa.me/"+n,"_blank");}
-function reportNumber(){if(!input.value.trim())return alert(words[lang].enter);if(confirm(words[lang].confirm))alert("سيتم حفظ البلاغ في Supabase");}
-function showHistory(){window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});}
-function about(){alert(words[lang].aboutText);}
-function setLanguage(v){lang=v;localStorage.setItem("tc_lang",v);document.querySelectorAll("[data-t]").forEach(e=>e.textContent=words[lang][e.dataset.t]);input.placeholder=v==="ar"?"ابحث عن رقم هاتف...":v==="fr"?"Rechercher un numéro...":"Search a phone number...";renderHistory();}
-document.getElementById("lang").value=lang;setLanguage(lang);renderHistory();
-</script>
-</body>
-</html>
+<button class="navBtn" onclick="showHistory()"><svg viewBox="0 0 24
