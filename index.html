@@ -1,707 +1,95 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TuniCall</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f8f9ff;
-  color: #0b1f3a;
-  padding-bottom: 100px;
-}
-
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 22px;
-  background: white;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 35px;
-  font-weight: 800;
-  color: #0b1f3a;
-}
-
-.logo span {
-  color: #1761ee;
-}
-
-.logo-icon {
-  width: 65px;
-  height: 65px;
-  background: #1761ee;
-  color: white;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  font-size: 35px;
-}
-
-.language {
-  border: 1px solid #e7e9f2;
-  background: white;
-  border-radius: 30px;
-  padding: 12px 16px;
-  font-size: 15px;
-}
-
-.search-box {
-  margin: 10px 22px 25px;
-  background: white;
-  border: 1px solid #e3e6f1;
-  border-radius: 40px;
-  display: flex;
-  align-items: center;
-  padding: 7px 8px 7px 20px;
-  box-shadow: 0 5px 15px #172d5510;
-}
-
-.search-icon {
-  font-size: 27px;
-  margin-right: 12px;
-}
-
-.search-box input {
-  flex: 1;
-  width: 100%;
-  min-width: 0;
-  border: none;
-  outline: none;
-  font-size: 17px;
-  color: #0b1f3a;
-  background: transparent;
-}
-
-.search-box input::placeholder {
-  color: #9299b1;
-}
-
-.phone-button {
-  width: 55px;
-  height: 55px;
-  flex-shrink: 0;
-  border: none;
-  border-radius: 50%;
-  background: #1761ee;
-  color: white;
-  font-size: 25px;
-  cursor: pointer;
-}
-
-.actions {
-  display: flex;
-  gap: 12px;
-  padding: 0 22px;
-  margin-bottom: 35px;
-}
-
-.action {
-  flex: 1;
-  padding: 17px 10px;
-  border-radius: 25px;
-  border: 1px solid transparent;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.whatsapp {
-  background: #e2f9ee;
-  color: #08744c;
-  border-color: #c8efdc;
-}
-
-.report {
-  background: #ffeaf0;
-  color: #d51d48;
-  border-color: #f7d4df;
-}
-
-.section-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 25px 18px;
-  font-size: 23px;
-  font-weight: bold;
-}
-
-.see-all {
-  color: #1761ee;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.recent-list {
-  padding: 0 20px;
-}
-
-.contact {
-  display: flex;
-  align-items: center;
-  background: white;
-  border: 1px solid #edf0f8;
-  border-radius: 27px;
-  padding: 12px 16px;
-  margin-bottom: 9px;
-  box-shadow: 0 3px 10px #172d5508;
-}
-
-.contact-icon {
-  width: 75px;
-  height: 75px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #e5edff;
-  display: grid;
-  place-items: center;
-  font-size: 32px;
-  color: #194c9d;
-  margin-right: 16px;
-}
-
-.contact-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.number {
-  font-size: 20px;
-  font-weight: bold;
-  margin-bottom: 7px;
-}
-
-.country {
-  color: #7d849b;
-  font-size: 15px;
-}
-
-.status {
-  padding: 13px 15px;
-  border-radius: 30px;
-  font-size: 15px;
-  font-weight: bold;
-  white-space: nowrap;
-}
-
-.safe {
-  background: #e1f8ed;
-  color: #07884f;
-}
-
-.spam {
-  background: #ffe8ee;
-  color: #d21c46;
-}
-
-.business {
-  background: #e6edff;
-  color: #1761ee;
-}
-
-.arrow {
-  font-size: 28px;
-  margin-left: 12px;
-}
-
-/* Bottom navigation */
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 85px;
-  background: white;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  border-top: 1px solid #edf0f7;
-  z-index: 10;
-
-  transition: bottom .35s ease;
-}
-
-.nav-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  color: #7d849b;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.nav-item.active {
-  color: #1761ee;
-  font-weight: bold;
-}
-
-.nav-icon {
-  font-size: 29px;
-}
-
-/* Dial pad hidden by default */
-
-.dialer {
-  position: fixed;
-  bottom: 10px;
-  left: 10px;
-  right: 10px;
-
-  height: min(510px, 62vh);
-
-  background: white;
-  border-radius: 32px;
-  padding: 12px 15px 18px;
-  box-shadow: 0 5px 30px #142c6018;
-
-  z-index: 20;
-
-  transform: translateY(110%);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-
-  transition:
-    transform .38s ease,
-    opacity .25s ease,
-    visibility .38s;
-}
-
-/* Open keypad */
-
-.dialer.open {
-  transform: translateY(0);
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-/* Move navigation above keypad */
-
-.bottom-nav.keypad-open {
-  bottom: calc(min(510px, 62vh) + 10px);
-}
-
-.handle {
-  width: 65px;
-  height: 5px;
-  border-radius: 10px;
-  background: #d9dbea;
-  margin: 0 auto 15px;
-  cursor: pointer;
-}
-
-.dial-display {
-  text-align: center;
-  font-size: 24px;
-  font-weight: bold;
-  min-height: 35px;
-  margin-bottom: 10px;
-  letter-spacing: 1px;
-  overflow: hidden;
-}
-
-.keypad {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-}
-
-.key {
-  height: 65px;
-  border: none;
-  border-radius: 45px;
-  background: #f0f1f9;
-  color: #0b1f3a;
-  font-size: 28px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.key small {
-  display: block;
-  font-size: 12px;
-  margin-top: 2px;
-  font-weight: normal;
-}
-
-.key:active {
-  background: #dce5ff;
-}
-
-.key-bottom {
-  height: 65px;
-}
-
-.delete {
-  font-size: 27px;
-}
-
-.call-button {
-  background: #08b967;
-  color: white;
-  border-radius: 50px;
-  font-size: 32px;
-  grid-column: span 2;
-}
-
-/* Mobile screens */
-
-@media(max-width: 380px) {
-  .logo {
-    font-size: 28px;
-  }
-
-  .logo-icon {
-    width: 55px;
-    height: 55px;
-  }
-
-  .number {
-    font-size: 17px;
-  }
-
-  .contact-icon {
-    width: 60px;
-    height: 60px;
-  }
-
-  .status {
-    padding: 10px;
-    font-size: 13px;
-  }
-
-  .key {
-    height: 60px;
-  }
-
-  .dialer {
-    padding: 10px 12px 14px;
-  }
-}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8f9ff;color:#142b55}
+.app{max-width:500px;margin:auto;padding:18px 16px 10px}
+.header{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px}
+.logoIcon{width:62px;height:62px;border-radius:20px;background:linear-gradient(180deg,#2E9BFF,#0867ED);display:flex;align-items:center;justify-content:center}
+.logoIcon svg{width:36px;height:36px}
+.logo h1{font-size:38px;margin:0;color:#142e60}.logo h1 span{color:#0867ed}
+.lang{border:1px solid #e7e9f3;background:#fff;border-radius:30px;padding:10px 14px;font-size:14px;font-weight:bold}
+.search{display:flex;align-items:center;background:#fff;border:1px solid #e8eaf4;border-radius:32px;padding:8px 8px 8px 16px;height:84px;margin-top:20px;box-shadow:0 4px 14px #23375e0c}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;padding:10px;font-size:17px}
+.searchBtn{width:62px;height:62px;border:0;border-radius:50%;background:linear-gradient(180deg,#2E9BFF,#0867ED);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.actions{display:flex;gap:12px;margin:18px 0 24px}
+.action{flex:1;min-height:72px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:bold;border:0}
+.whatsapp{background:#e2f8ed;color:#087c4c}.report{background:#ffe8ee;color:#d51c48}
+.section{display:flex;justify-content:space-between;align-items:center;margin:0 2px 14px}
+.section h2{font-size:20px;margin:0}
+.seeAll{border:0;background:none;color:#0867ed;font-weight:bold}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:12px;margin-bottom:9px;border:1px solid #edf0f7}
+.avatar{width:62px;height:62px;border-radius:50%;background:#e8efff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info{flex:1;min-width:0}.info b{font-size:18px;display:block}.info small{color:#7c8aa5}
+.badge{padding:9px 13px;border-radius:30px;font-size:13px;font-weight:bold;white-space:nowrap}
+.badge.safe{background:#e2f8ed;color:#087c4c}.badge.spam{background:#ffe8ee;color:#d51c48}.badge.biz{background:#e8efff;color:#0867ed}
+.bottomNav{display:flex;justify-content:space-around;background:#fff;border-top:1px solid #edf0f7;padding:12px 0;max-width:500px;margin:10px auto 0}
+.navBtn{flex:1;border:0;background:none;color:#78849d;font-size:14px;font-weight:bold;display:flex;flex-direction:column;gap:4px;align-items:center}
+.navBtn.active{color:#0867ed}
+.keypad{max-width:500px;margin:12px auto 0;background:#fff;border-radius:28px 28px 0 0;padding:14px 15px 18px;box-shadow:0 -5px 25px #0001}
+.handle{width:65px;height:5px;background:#d9dcea;border-radius:10px;margin:0 auto 14px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.key{height:62px;border:0;border-radius:40px;background:#f0f1fa;font-size:28px;font-weight:bold}
+.key small{font-size:11px;display:block;color:#5b6b8a}
+.keyBottom{display:flex;gap:12px;margin-top:12px}
+.delete{flex:1;height:60px;border:0;border-radius:40px;background:#f0f1fa;font-size:26px}
+.call{flex:1.4;height:60px;border:0;border-radius:40px;background:#08bd69;color:#fff;font-size:28px}
 </style>
 </head>
-
 <body>
-
-<!-- HEADER -->
-
-<header>
-  <div class="logo">
-    <div class="logo-icon">☎</div>
-    <div>Tuni<span>Call</span></div>
-  </div>
-
-  <button class="language">🌐 EN⌄</button>
+<main class="app">
+<header class="header">
+<div class="logo"><div class="logoIcon"><svg viewBox="0 0 24 24" fill="white"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div><h1>Tuni<span>Call</span></h1></div>
+<select class="lang" id="langSel" onchange="setLang(this.value)"><option value="en">🌐 EN</option><option value="ar">🌐 العربية</option><option value="fr">🌐 FR</option></select>
 </header>
-
-<!-- SEARCH -->
-
-<div class="search-box">
-
-  <span class="search-icon">⌕</span>
-
-  <input
-    id="searchInput"
-    type="tel"
-    placeholder="Search a phone number..."
-    readonly
-  >
-
-  <button class="phone-button" onclick="toggleDialer()">
-    ☎
-  </button>
-
-</div>
-
-<!-- ACTIONS -->
-
+<div class="search"><span style="font-size:26px">⌕</span><input id="number" type="tel" placeholder="Search a phone number..." inputmode="tel"><button class="searchBtn" onclick="searchNumber()">☎</button></div>
 <div class="actions">
-
-  <button class="action whatsapp" onclick="openWhatsApp()">
-    🟢 Open WhatsApp　›
-  </button>
-
-  <button class="action report" onclick="reportNumber()">
-    ⚠ Report Number　›
-  </button>
-
+<button class="action whatsapp" onclick="openWhatsApp()">🟢 <span data-t="whatsapp">Open WhatsApp</span> ›</button>
+<button class="action report" onclick="reportNumber()">⚠️ <span data-t="report">Report Number</span> ›</button>
 </div>
-
-<!-- RECENT SEARCHES -->
-
-<div class="section-title">
-  <span>◷ Recent Searches</span>
-  <span class="see-all">See all ›</span>
-</div>
-
-<div class="recent-list">
-
-  <div class="contact">
-
-    <div class="contact-icon">☎</div>
-
-    <div class="contact-info">
-      <div class="number">+216 55 123 456</div>
-      <div class="country">📍 Tunisia</div>
-    </div>
-
-    <div class="status safe">🛡 Safe</div>
-
-    <div class="arrow">›</div>
-
-  </div>
-
-  <div class="contact">
-
-    <div class="contact-icon">☎</div>
-
-    <div class="contact-info">
-      <div class="number">+1 414 555 6789</div>
-      <div class="country">📍 USA</div>
-    </div>
-
-    <div class="status spam">⚠ Spam</div>
-
-    <div class="arrow">›</div>
-
-  </div>
-
-  <div class="contact">
-
-    <div class="contact-icon">☎</div>
-
-    <div class="contact-info">
-      <div class="number">+44 20 7123 4567</div>
-      <div class="country">📍 UK</div>
-    </div>
-
-    <div class="status business">💼 Business</div>
-
-    <div class="arrow">›</div>
-
-  </div>
-
-</div>
-
-<!-- BOTTOM NAVIGATION -->
-
-<nav class="bottom-nav" id="bottomNav">
-
-  <div class="nav-item active">
-    <span class="nav-icon">⌂</span>
-    Home
-  </div>
-
-  <div class="nav-item">
-    <span class="nav-icon">◷</span>
-    History
-  </div>
-
-  <div class="nav-item">
-    <span class="nav-icon">🛡</span>
-    About
-  </div>
-
+<div id="result"></div>
+<div class="section"><h2>🕒 <span data-t="recent">Recent Searches</span></h2><button class="seeAll">See all ›</button></div>
+<div id="history"></div>
+</main>
+<nav class="bottomNav">
+<button class="navBtn active">🏠 <span data-t="home">Home</span></button>
+<button class="navBtn">🕒 <span data-t="history">History</span></button>
+<button class="navBtn">🛡️ <span data-t="about">About</span></button>
 </nav>
-
-<!-- DIAL PAD -->
-
-<div class="dialer" id="dialer">
-
-  <div class="handle" onclick="toggleDialer()"></div>
-
-  <div class="dial-display" id="dialDisplay"></div>
-
-  <div class="keypad">
-
-    <button class="key" onclick="addNumber('1')">
-      1
-    </button>
-
-    <button class="key" onclick="addNumber('2')">
-      2<small>ABC</small>
-    </button>
-
-    <button class="key" onclick="addNumber('3')">
-      3<small>DEF</small>
-    </button>
-
-    <button class="key" onclick="addNumber('4')">
-      4<small>GHI</small>
-    </button>
-
-    <button class="key" onclick="addNumber('5')">
-      5<small>JKL</small>
-    </button>
-
-    <button class="key" onclick="addNumber('6')">
-      6<small>MNO</small>
-    </button>
-
-    <button class="key" onclick="addNumber('7')">
-      7<small>PQRS</small>
-    </button>
-
-    <button class="key" onclick="addNumber('8')">
-      8<small>TUV</small>
-    </button>
-
-    <button class="key" onclick="addNumber('9')">
-      9<small>WXYZ</small>
-    </button>
-
-    <button class="key" onclick="addNumber('*')">
-      *
-    </button>
-
-    <button class="key" onclick="addNumber('0')">
-      0<small>+</small>
-    </button>
-
-    <button class="key" onclick="addNumber('#')">
-      #
-    </button>
-
-    <button class="key key-bottom delete"
-      onclick="deleteNumber()">
-      ⌫
-    </button>
-
-    <button class="key key-bottom call-button"
-      onclick="searchNumber()">
-      ☎
-    </button>
-
-  </div>
-
+<div class="keypad">
+<div class="handle"></div>
+<div class="keys">
+<button class="key" onclick="add('1')">1</button><button class="key" onclick="add('2')">2<small>ABC</small></button><button class="key" onclick="add('3')">3<small>DEF</small></button>
+<button class="key" onclick="add('4')">4<small>GHI</small></button><button class="key" onclick="add('5')">5<small>JKL</small></button><button class="key" onclick="add('6')">6<small>MNO</small></button>
+<button class="key" onclick="add('7')">7<small>PQRS</small></button><button class="key" onclick="add('8')">8<small>TUV</small></button><button class="key" onclick="add('9')">9<small>WXYZ</small></button>
+<button class="key" onclick="add('*')">*</button><button class="key" onclick="add('0')">0<small>+</small></button><button class="key" onclick="add('#')">#</button>
 </div>
-
-<!-- JAVASCRIPT -->
-
+<div class="keyBottom"><button class="delete" onclick="removeLast()">⌫</button><button class="call" onclick="searchNumber()">☎</button></div>
+</div>
 <script>
-
-const dialer = document.getElementById("dialer");
-const display = document.getElementById("dialDisplay");
-const input = document.getElementById("searchInput");
-const bottomNav = document.getElementById("bottomNav");
-
-let phoneNumber = "";
-
-// Open and close keypad
-
-function toggleDialer() {
-
-  const isOpen = dialer.classList.toggle("open");
-
-  bottomNav.classList.toggle("keypad-open", isOpen);
-
-  if (isOpen) {
-    display.textContent = phoneNumber;
-  }
-
+let lang="en";const input=document.getElementById("number");
+const words={en:{whatsapp:"Open WhatsApp",report:"Report Number",recent:"Recent Searches",home:"Home",history:"History",about:"About",enter:"Enter a number first"},ar:{whatsapp:"افتح واتساب",report:"رقم التقرير",recent:"عمليات البحث الأخيرة",home:"الرئيسية",history:"السجل",about:"حول",enter:"اكتب رقم أولاً"},fr:{whatsapp:"Ouvrir WhatsApp",report:"Signaler",recent:"Recherches récentes",home:"Accueil",history:"Historique",about:"À propos",enter:"Entrez un numéro"}};
+const demo=[{n:"+216 55 123 456",c:"Tunisia",cls:"safe",label:"✅ Safe"},{n:"+1 414 555 6789",c:"USA",cls:"spam",label:"⚠️ Spam"},{n:"+44 20 7123 4567",c:"UK",cls:"biz",label:"💼 Business"}];
+function render(){
+let h=[];try{h=JSON.parse(localStorage.getItem("tc_history")||"[]")}catch(e){h=[]}
+let list=h.length?h.map(x=>({n:x.number,c:"Unknown",cls:"",label:""})):demo;
+document.getElementById("history").innerHTML=list.map(i=>{
+if(!i.cls) return `<div class="item"><div class="avatar">☎</div><div class="info"><b dir="ltr">${i.n}</b><small>${i.c}</small></div><div>›</div></div>`;
+return `<div class="item" onclick="pick('${i.n}')"><div class="avatar">☎</div><div class="info"><b dir="ltr">${i.n}</b><small>📍 ${i.c}</small></div><span class="badge ${i.cls}">${i.label}</span><div>›</div></div>`;
+}).join("");
 }
-
-// Add number
-
-function addNumber(number) {
-
-  phoneNumber += number;
-
-  display.textContent = phoneNumber;
-
-  input.value = phoneNumber;
-
-}
-
-// Delete number
-
-function deleteNumber() {
-
-  phoneNumber = phoneNumber.slice(0, -1);
-
-  display.textContent = phoneNumber;
-
-  input.value = phoneNumber;
-
-}
-
-// Search number
-
-function searchNumber() {
-
-  if (!phoneNumber) {
-    alert("Please enter a phone number");
-    return;
-  }
-
-  dialer.classList.remove("open");
-  bottomNav.classList.remove("keypad-open");
-
-  alert("Searching: " + phoneNumber);
-
-  // Real database search will be connected here.
-
-}
-
-// WhatsApp
-
-function openWhatsApp() {
-
-  if (!phoneNumber) {
-
-    if (!dialer.classList.contains("open")) {
-      toggleDialer();
-    }
-
-    return;
-  }
-
-  const number = phoneNumber.replace(/\D/g, "");
-
-  window.open(
-    "https://wa.me/" + number,
-    "_blank"
-  );
-
-}
-
-// Report number
-
-function reportNumber() {
-
-  if (!phoneNumber) {
-
-    if (!dialer.classList.contains("open")) {
-      toggleDialer();
-    }
-
-    return;
-  }
-
-  alert("Report number: " + phoneNumber);
-
-}
-
+function pick(n){input.value=n;}
+function add(v){input.value+=v;}
+function removeLast(){input.value=input.value.slice(0,-1);}
+function searchNumber(){let raw=input.value.trim();if(!raw)return alert(words[lang].enter);let clean=raw.replace(/[^\d+]/g,"");let h=[];try{h=JSON.parse(localStorage.getItem("tc_history")||"[]")}catch(e){h=[]}h=[{number:clean},...h.filter(x=>x.number!==clean)].slice(0,30);localStorage.setItem("tc_history",JSON.stringify(h));document.getElementById("result").innerHTML=`<div class="item"><div class="avatar">☎</div><div class="info"><b dir="ltr">${clean}</b><small>Unknown - no verified info yet</small></div></div>`;render();}
+function openWhatsApp(){let n=input.value.replace(/\D/g,"");if(!n)return alert(words[lang].enter);window.open("https://wa.me/"+n,"_blank");}
+function reportNumber(){if(!input.value.trim())return alert(words[lang].enter);alert("Report saved");}
+function setLang(v){lang=v;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=words[lang][e.dataset.t]);input.placeholder=lang==="ar"?"ابحث عن رقم هاتف...":lang==="fr"?"Rechercher un numéro...":"Search a phone number...";}
+render();
 </script>
-
 </body>
 </html>
