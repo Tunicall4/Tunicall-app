@@ -18,7 +18,7 @@ body {
   font-family: Arial, sans-serif;
   background: #f8f9ff;
   color: #0b1f3a;
-  padding-bottom: 90px;
+  padding-bottom: 100px;
 }
 
 header {
@@ -80,6 +80,7 @@ header {
 .search-box input {
   flex: 1;
   width: 100%;
+  min-width: 0;
   border: none;
   outline: none;
   font-size: 17px;
@@ -94,6 +95,7 @@ header {
 .phone-button {
   width: 55px;
   height: 55px;
+  flex-shrink: 0;
   border: none;
   border-radius: 50%;
   background: #1761ee;
@@ -164,6 +166,7 @@ header {
 .contact-icon {
   width: 75px;
   height: 75px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #e5edff;
   display: grid;
@@ -231,6 +234,7 @@ header {
   align-items: center;
   border-top: 1px solid #edf0f7;
   z-index: 10;
+
   transition: bottom .35s ease;
 }
 
@@ -253,30 +257,47 @@ header {
   font-size: 29px;
 }
 
-/* Dial pad */
+/* Dial pad hidden by default */
 
 .dialer {
   position: fixed;
   bottom: 10px;
   left: 10px;
   right: 10px;
+
+  height: min(510px, 62vh);
+
   background: white;
   border-radius: 32px;
   padding: 12px 15px 18px;
   box-shadow: 0 5px 30px #142c6018;
+
   z-index: 20;
 
-  transform: translateY(120%);
+  transform: translateY(110%);
   opacity: 0;
   visibility: hidden;
-  transition: transform .38s ease, opacity .3s ease,
-              visibility .38s;
+  pointer-events: none;
+
+  transition:
+    transform .38s ease,
+    opacity .25s ease,
+    visibility .38s;
 }
+
+/* Open keypad */
 
 .dialer.open {
   transform: translateY(0);
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
+}
+
+/* Move navigation above keypad */
+
+.bottom-nav.keypad-open {
+  bottom: calc(min(510px, 62vh) + 10px);
 }
 
 .handle {
@@ -295,6 +316,7 @@ header {
   min-height: 35px;
   margin-bottom: 10px;
   letter-spacing: 1px;
+  overflow: hidden;
 }
 
 .keypad {
@@ -304,7 +326,7 @@ header {
 }
 
 .key {
-  height: 70px;
+  height: 65px;
   border: none;
   border-radius: 45px;
   background: #f0f1f9;
@@ -341,25 +363,46 @@ header {
   grid-column: span 2;
 }
 
-.close-keypad {
-  display: none;
-}
-
-/* Small screens */
+/* Mobile screens */
 
 @media(max-width: 380px) {
-  .logo { font-size: 28px; }
-  .logo-icon { width: 55px; height: 55px; }
-  .number { font-size: 17px; }
-  .contact-icon { width: 60px; height: 60px; }
-  .status { padding: 10px; font-size: 13px; }
-  .key { height: 62px; }
-}
+  .logo {
+    font-size: 28px;
+  }
 
+  .logo-icon {
+    width: 55px;
+    height: 55px;
+  }
+
+  .number {
+    font-size: 17px;
+  }
+
+  .contact-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .status {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .key {
+    height: 60px;
+  }
+
+  .dialer {
+    padding: 10px 12px 14px;
+  }
+}
 </style>
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header>
   <div class="logo">
@@ -370,9 +413,10 @@ header {
   <button class="language">🌐 EN⌄</button>
 </header>
 
-<!-- Search -->
+<!-- SEARCH -->
 
 <div class="search-box">
+
   <span class="search-icon">⌕</span>
 
   <input
@@ -385,11 +429,13 @@ header {
   <button class="phone-button" onclick="toggleDialer()">
     ☎
   </button>
+
 </div>
 
-<!-- Actions -->
+<!-- ACTIONS -->
 
 <div class="actions">
+
   <button class="action whatsapp" onclick="openWhatsApp()">
     🟢 Open WhatsApp　›
   </button>
@@ -397,9 +443,10 @@ header {
   <button class="action report" onclick="reportNumber()">
     ⚠ Report Number　›
   </button>
+
 </div>
 
-<!-- Recent Searches -->
+<!-- RECENT SEARCHES -->
 
 <div class="section-title">
   <span>◷ Recent Searches</span>
@@ -409,38 +456,53 @@ header {
 <div class="recent-list">
 
   <div class="contact">
+
     <div class="contact-icon">☎</div>
+
     <div class="contact-info">
       <div class="number">+216 55 123 456</div>
       <div class="country">📍 Tunisia</div>
     </div>
+
     <div class="status safe">🛡 Safe</div>
+
     <div class="arrow">›</div>
+
   </div>
 
   <div class="contact">
+
     <div class="contact-icon">☎</div>
+
     <div class="contact-info">
       <div class="number">+1 414 555 6789</div>
       <div class="country">📍 USA</div>
     </div>
+
     <div class="status spam">⚠ Spam</div>
+
     <div class="arrow">›</div>
+
   </div>
 
   <div class="contact">
+
     <div class="contact-icon">☎</div>
+
     <div class="contact-info">
       <div class="number">+44 20 7123 4567</div>
       <div class="country">📍 UK</div>
     </div>
+
     <div class="status business">💼 Business</div>
+
     <div class="arrow">›</div>
+
   </div>
 
 </div>
 
-<!-- Bottom Navigation -->
+<!-- BOTTOM NAVIGATION -->
 
 <nav class="bottom-nav" id="bottomNav">
 
@@ -461,7 +523,7 @@ header {
 
 </nav>
 
-<!-- Dialer -->
+<!-- DIAL PAD -->
 
 <div class="dialer" id="dialer">
 
@@ -471,7 +533,9 @@ header {
 
   <div class="keypad">
 
-    <button class="key" onclick="addNumber('1')">1</button>
+    <button class="key" onclick="addNumber('1')">
+      1
+    </button>
 
     <button class="key" onclick="addNumber('2')">
       2<small>ABC</small>
@@ -505,55 +569,79 @@ header {
       9<small>WXYZ</small>
     </button>
 
-    <button class="key" onclick="addNumber('*')">*</button>
+    <button class="key" onclick="addNumber('*')">
+      *
+    </button>
 
     <button class="key" onclick="addNumber('0')">
       0<small>+</small>
     </button>
 
-    <button class="key" onclick="addNumber('#')">#</button>
+    <button class="key" onclick="addNumber('#')">
+      #
+    </button>
 
     <button class="key key-bottom delete"
-      onclick="deleteNumber()">⌫</button>
+      onclick="deleteNumber()">
+      ⌫
+    </button>
 
     <button class="key key-bottom call-button"
-      onclick="searchNumber()">☎</button>
+      onclick="searchNumber()">
+      ☎
+    </button>
 
   </div>
+
 </div>
+
+<!-- JAVASCRIPT -->
 
 <script>
 
 const dialer = document.getElementById("dialer");
 const display = document.getElementById("dialDisplay");
 const input = document.getElementById("searchInput");
+const bottomNav = document.getElementById("bottomNav");
 
 let phoneNumber = "";
 
-// Open / Close keypad
+// Open and close keypad
 
 function toggleDialer() {
-  dialer.classList.toggle("open");
 
-  if (dialer.classList.contains("open")) {
+  const isOpen = dialer.classList.toggle("open");
+
+  bottomNav.classList.toggle("keypad-open", isOpen);
+
+  if (isOpen) {
     display.textContent = phoneNumber;
   }
+
 }
 
 // Add number
 
 function addNumber(number) {
+
   phoneNumber += number;
+
   display.textContent = phoneNumber;
+
   input.value = phoneNumber;
+
 }
 
 // Delete number
 
 function deleteNumber() {
+
   phoneNumber = phoneNumber.slice(0, -1);
+
   display.textContent = phoneNumber;
+
   input.value = phoneNumber;
+
 }
 
 // Search number
@@ -566,9 +654,12 @@ function searchNumber() {
   }
 
   dialer.classList.remove("open");
+  bottomNav.classList.remove("keypad-open");
 
-  // هنا نربط البحث الحقيقي في قاعدة بيانات TuniCall
   alert("Searching: " + phoneNumber);
+
+  // Real database search will be connected here.
+
 }
 
 // WhatsApp
@@ -576,25 +667,38 @@ function searchNumber() {
 function openWhatsApp() {
 
   if (!phoneNumber) {
-    toggleDialer();
+
+    if (!dialer.classList.contains("open")) {
+      toggleDialer();
+    }
+
     return;
   }
 
   const number = phoneNumber.replace(/\D/g, "");
 
-  window.open("https://wa.me/" + number, "_blank");
+  window.open(
+    "https://wa.me/" + number,
+    "_blank"
+  );
+
 }
 
-// Report
+// Report number
 
 function reportNumber() {
 
   if (!phoneNumber) {
-    toggleDialer();
+
+    if (!dialer.classList.contains("open")) {
+      toggleDialer();
+    }
+
     return;
   }
 
   alert("Report number: " + phoneNumber);
+
 }
 
 </script>
