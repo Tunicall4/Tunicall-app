@@ -1,120 +1,1030 @@
+
 <!DOCTYPE html>
-<html lang="en" dir="ltr" translate="no">
+<html lang="ar" dir="rtl" translate="no">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#F8FAFC">
 <title>TuniCall - Caller ID</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<style>body{background:#E2E8F0;font-family:'Inter','Cairo',sans-serif;-webkit-tap-highlight-color:transparent}.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}.dial-btn:active{transform:scale(.95);background:#E2E8F0}.app-shell{background:#F8FAFC;box-shadow:0 25px 50px -12px rgba(15,23,42,.25)}</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --blue: #075CF5;
+  --dark: #10213B;
+  --bg: #F7F9FD;
+  --muted: #8B9AAF;
+  --green: #0B9954;
+  --red: #D92D45;
+}
+
+body {
+  background: #E2E8F0;
+  font-family: 'Cairo', 'Inter', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  transition: .18s ease;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.app {
+  max-width: 430px;
+  height: 100dvh;
+  margin: auto;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 15px 50px #0f172a18;
+}
+
+#main-scroll {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding-bottom: 15px;
+}
+
+#main-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* HEADER */
+
+header {
+  padding: 27px 22px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo {
+  width: 48px;
+  height: 52px;
+  filter: drop-shadow(0 4px 5px #0056ff25);
+}
+
+.brand h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.brand h1 span:first-child {
+  color: var(--dark);
+}
+
+.brand h1 span:last-child {
+  color: var(--blue);
+}
+
+.lang-wrap {
+  position: relative;
+}
+
+.lang-btn {
+  background: white;
+  border: 1px solid #E8EDF5;
+  border-radius: 30px;
+  padding: 10px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  box-shadow: 0 3px 10px #00000008;
+}
+
+.lang-menu {
+  position: absolute;
+  top: 45px;
+  inset-inline-end: 0;
+  width: 155px;
+  background: white;
+  border: 1px solid #E8EDF5;
+  border-radius: 17px;
+  padding: 7px;
+  box-shadow: 0 10px 30px #00000018;
+  z-index: 60;
+}
+
+.lang-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  text-align: start;
+  background: white;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #334155;
+}
+
+.lang-menu button:active,
+.lang-menu button:hover {
+  background: #EFF5FF;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* SEARCH */
+
+.search-section {
+  padding: 4px 20px 0;
+}
+
+.search-box {
+  height: 68px;
+  background: white;
+  border: 1px solid #E9EEF6;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  padding: 5px 6px;
+  box-shadow: 0 3px 12px #14213d08;
+  gap: 5px;
+}
+
+.search-icon {
+  font-size: 22px;
+  padding-inline-start: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--dark);
+  font-size: 14px;
+}
+
+.search-box input::placeholder {
+  color: #A0A9B8;
+}
+
+.paste-btn {
+  background: #EFF5FF;
+  color: var(--blue);
+  border-radius: 25px;
+  padding: 10px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.search-btn {
+  width: 53px;
+  height: 53px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  font-size: 23px;
+  box-shadow: 0 4px 10px #075cf533;
+}
+
+/* ACTION BUTTONS */
+
+.actions {
+  display: flex;
+  gap: 11px;
+  padding: 17px 20px 0;
+}
+
+.action-btn {
+  flex: 1;
+  min-height: 57px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.whatsapp {
+  background: #E5F7EC;
+  color: #10884B;
+}
+
+.report {
+  background: #FDECEF;
+  color: #D23C4D;
+}
+
+/* RESULT */
+
+#result {
+  padding: 0 20px;
+}
+
+.result-card {
+  margin-top: 17px;
+  padding: 15px;
+  background: white;
+  border: 1px solid #E9EEF6;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: appear .25s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.phone-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+  background: #EEF4FF;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.result-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.result-info strong {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  direction: ltr;
+  text-align: start;
+}
+
+.result-info small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.copy-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: #F0F4FA;
+  font-size: 17px;
+}
+
+/* HISTORY */
+
+.history-heading {
+  padding: 25px 22px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.history-heading h2 {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.clear-btn {
+  background: transparent;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+#history {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty-box {
+  background: white;
+  border: 1px solid #EDF1F7;
+  border-radius: 25px;
+  padding: 27px 15px;
+  text-align: center;
+  color: #A0AABD;
+}
+
+.empty-icon {
+  font-size: 29px;
+  margin-bottom: 8px;
+}
+
+.empty-box strong {
+  display: block;
+  color: #718096;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.empty-box p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.history-card {
+  background: white;
+  border: 1px solid #EDF1F7;
+  border-radius: 21px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.history-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-info strong {
+  display: block;
+  direction: ltr;
+  text-align: start;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: var(--dark);
+}
+
+.history-info small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.history-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.history-actions button {
+  width: 35px;
+  height: 35px;
+  border-radius: 12px;
+  background: #F0F4FA;
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+.countries {
+  text-align: center;
+  color: #9AA6B7;
+  font-size: 11px;
+  padding: 18px 12px 22px;
+  line-height: 2;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+  height: 76px;
+  flex-shrink: 0;
+  background: white;
+  border-top: 1px solid #EDF1F7;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 20;
+}
+
+.nav-btn {
+  min-width: 70px;
+  height: 65px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #8491A3;
+  font-size: 11px;
+  font-weight: 700;
+  position: relative;
+}
+
+.nav-btn .nav-icon {
+  font-size: 21px;
+}
+
+.nav-btn.active {
+  color: var(--blue);
+}
+
+.nav-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  width: 38px;
+  height: 3px;
+  background: var(--blue);
+  border-radius: 10px;
+}
+
+/* KEYPAD */
+
+#keypad {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 76px;
+  background: white;
+  border-radius: 27px 27px 0 0;
+  padding: 14px 22px 16px;
+  box-shadow: 0 -8px 30px #14213d18;
+  z-index: 40;
+  animation: appear .2s ease;
+}
+
+.handle {
+  width: 45px;
+  height: 5px;
+  border-radius: 10px;
+  background: #DCE3ED;
+  margin: 0 auto 12px;
+}
+
+.hide-keypad {
+  width: 100%;
+  padding: 8px;
+  background: #F1F5F9;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #64748B;
+}
+
+.dial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.dial-btn {
+  height: 51px;
+  background: #F1F5F9;
+  border-radius: 17px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #26374F;
+}
+
+.dial-btn small {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  color: #94A3B8;
+}
+
+.dial-btn:active {
+  background: #DFEAFE;
+}
+
+.dial-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.dial-actions button {
+  height: 49px;
+  border-radius: 18px;
+  font-size: 20px;
+}
+
+.delete-key {
+  flex: 1;
+  background: #F1F5F9;
+}
+
+.call-key {
+  flex: 2;
+  background: #0DAD69;
+  color: white;
+}
+
+/* DESKTOP */
+
+@media (min-width: 500px) {
+  body {
+    padding: 15px 0;
+  }
+  .app {
+    height: 880px;
+    border-radius: 35px;
+  }
+}
+</style>
 </head>
-<body class="min-h-screen flex items-center justify-center sm:py-4">
-<div class="app-shell w-full max-w-[430px] h-[100dvh] sm:h-[880px] sm:rounded-[40px] flex flex-col overflow-hidden relative bg-[#F8FAFC]">
-<div id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar pb-2">
-<header class="px-5 pt-6 pb-4 flex items-center justify-between relative">
-<div class="flex items-center gap-3">
-<div class="w-11 h-12 flex items-center justify-center"><svg viewBox="0 0 44 48" fill="none" class="w-full h-full drop-shadow-md"><defs><linearGradient id="shieldGrad" x1="0" y1="0" x2="44" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#007BFF"/><stop offset="1" stop-color="#0044E3"/></linearGradient></defs><path d="M22 1L4 8.5V22.5C4 34.1 11.68 44.52 22 47C32.32 44.52 40 34.1 40 22.5V8.5L22 1Z" fill="url(#shieldGrad)"/><path d="M28.6 27.6C27.5 26.6 26.2 26.6 25.2 27.6L24.1 28.7C23.9 28.9 23.6 28.9 23.3 28.8C22.4 28.3 21.5 27.7 20.7 26.9C19.9 26.1 19.3 25.2 18.8 24.3C18.7 24 18.7 23.7 18.9 23.5L20 22.4C21 21.4 21 20.1 20 19L18.2 17.2C17.2 16.2 15.9 16.2 14.9 17.2L13.7 18.4C12.8 19.3 12.5 20.7 12.9 21.9C13.8 24.8 15.6 27.6 18.1 30.1C20.6 32.6 23.4 34.4 26.3 35.3C27.5 35.7 28.9 35.4 29.8 34.5L31 33.3C32 32.3 32 31 31 30L28.6 27.6Z" fill="white"/></svg></div>
-<h1 class="text-[28px] font-extrabold tracking-tight leading-none select-none notranslate" translate="no"><span class="text-[#0F172A]">Tuni</span><span class="text-[#0056FF]">Call</span></h1>
-</div>
-<div class="relative">
-<button id="lang-btn" onclick="toggleLangMenu()" class="flex items-center gap-1.5 bg-white border border-slate-200/80 shadow rounded-full px-3.5 py-2 text-xs font-semibold text-slate-700 active:scale-95">🌐 <span id="lang-label">EN</span> <span>⌄</span></button>
-<div id="lang-menu" class="hidden absolute right-0 top-11 w-40 bg-white rounded-2xl shadow-2xl border p-2 z-50">
-<button onclick="setLang('en')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🇺🇸 English</button>
-<button onclick="setLang('ar')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🇹🇳 العربية</button>
-<button onclick="setLang('fr')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🇫🇷 Français</button>
-<button onclick="setLang('hi')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🇮🇳 हिन्दी</button>
-<button onclick="setLang('de')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🇩🇪 Deutsch</button>
-</div>
-</div>
+
+<body>
+
+<div class="app">
+
+<div id="main-scroll">
+
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 44 48" fill="none">
+      <defs>
+        <linearGradient id="shield" x1="0" y1="0" x2="44" y2="48">
+          <stop stop-color="#1682FF"/>
+          <stop offset="1" stop-color="#0044D9"/>
+        </linearGradient>
+      </defs>
+      <path d="M22 1L4 8.5V22.5C4 34.1 11.68 44.52 22 47C32.32 44.52 40 34.1 40 22.5V8.5L22 1Z" fill="url(#shield)"/>
+      <path d="M28.6 27.6C27.5 26.6 26.2 26.6 25.2 27.6L24.1 28.7C23.9 28.9 23.6 28.9 23.3 28.8C22.4 28.3 21.5 27.7 20.7 26.9C19.9 26.1 19.3 25.2 18.8 24.3C18.7 24 18.7 23.7 18.9 23.5L20 22.4C21 21.4 21 20.1 20 19L18.2 17.2C17.2 16.2 15.9 16.2 14.9 17.2L13.7 18.4C12.8 19.3 12.5 20.7 12.9 21.9C13.8 24.8 15.6 27.6 18.1 30.1C20.6 32.6 23.4 34.4 26.3 35.3C27.5 35.7 28.9 35.4 29.8 34.5L31 33.3C32 32.3 32 31 31 30L28.6 27.6Z" fill="white"/>
+    </svg>
+    <h1><span>Tuni</span><span>Call</span></h1>
+  </div>
+
+  <div class="lang-wrap">
+    <button id="lang-btn" class="lang-btn" onclick="toggleLangMenu()">
+      🌐 <span id="lang-label">AR</span> ⌄
+    </button>
+
+    <div id="lang-menu" class="lang-menu hidden">
+      <button onclick="setLang('ar')">🇹🇳 العربية</button>
+      <button onclick="setLang('fr')">🇫🇷 Français</button>
+      <button onclick="setLang('en')">🇺🇸 English</button>
+      <button onclick="setLang('de')">🇩🇪 Deutsch</button>
+      <button onclick="setLang('hi')">🇮🇳 हिन्दी</button>
+    </div>
+  </div>
 </header>
-<div class="px-5">
-<div class="flex items-center bg-white border border-slate-100 rounded-full pl-4 pr-1.5 py-1.5 shadow-sm">
-<span class="text-xl">🔍</span>
-<input id="number" type="tel" placeholder="Search a phone number..." class="flex-1 min-w-0 outline-none px-2 text-[15px]" inputmode="tel" />
-<button onclick="pasteNumber()" class="bg-blue-50 text-blue-600 rounded-full px-3 py-2 text-xs font-bold">📋 <span data-t="paste">Paste</span></button>
-<button onclick="searchNumber()" class="w-12 h-12 rounded-full bg-[#0056FF] text-white flex items-center justify-center shrink-0 text-xl">☎</button>
+
+<!-- SEARCH -->
+
+<section class="search-section">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+
+    <input
+      id="number"
+      type="tel"
+      inputmode="tel"
+      placeholder="ابحث عن رقم هاتف..."
+      autocomplete="off"
+    >
+
+    <button class="paste-btn" onclick="pasteNumber()">
+      📋 <span data-t="paste">لصق</span>
+    </button>
+
+    <button class="search-btn" onclick="searchNumber()">☎</button>
+  </div>
+</section>
+
+<!-- ACTIONS -->
+
+<section class="actions">
+  <button class="action-btn whatsapp" onclick="openWhatsApp()">
+    🟢 <span data-t="whatsapp">افتح واتساب</span> ›
+  </button>
+
+  <button class="action-btn report" onclick="reportNumber()">
+    ⚠️ <span data-t="report">التبليغ عن رقم</span> ›
+  </button>
+</section>
+
+<!-- RESULT -->
+
+<div id="result"></div>
+
+<!-- HISTORY -->
+
+<section class="history-heading" id="history-section">
+  <h2>🕒 <span data-t="recent">عمليات البحث الأخيرة</span></h2>
+  <button class="clear-btn" onclick="clearAll()" data-t="clear">مسح الكل</button>
+</section>
+
+<div id="history"></div>
+
+<div class="countries" data-t="forAll">
+  🌍 لجميع الدول - تونس • فرنسا • ألمانيا • أمريكا • بريطانيا
 </div>
+
 </div>
-<div class="px-5 mt-4 flex gap-3">
-<button onclick="openWhatsApp()" class="flex-1 bg-[#E6F7ED] text-[#0F8A43] rounded-2xl py-4 text-sm font-bold flex items-center justify-center gap-2">🟢 <span data-t="whatsapp">Open WhatsApp</span> ›</button>
-<button onclick="reportNumber()" class="flex-1 bg-[#FEECEF] text-[#D92D20] rounded-2xl py-4 text-sm font-bold flex items-center justify-center gap-2">⚠️ <span data-t="report">Report Number</span> ›</button>
-</div>
-<div id="result" class="px-5 mt-4"></div>
-<div class="px-5 mt-5 flex items-center justify-between">
-<h2 class="font-bold text-lg">🕒 <span data-t="recent">Recent Searches</span></h2>
-<button onclick="clearAll()" class="text-[#0056FF] text-sm font-semibold"><span data-t="seeAll">See all</span> ›</button>
-</div>
-<div id="history" class="px-5 mt-3 space-y-2 pb-2"></div>
-<div class="px-5 pb-4 text-center text-xs text-slate-400" data-t="forAll">🌍 For all countries - Tunisia • France • India • Germany • USA • UK</div>
-</div>
-<div class="absolute bottom-[110px] left-0 right-0 flex justify-center z-30 pointer-events-none">
-<div class="pointer-events-auto flex items-center gap-2 bg-white rounded-full px-2.5 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.15)]">
-<button onclick="goHome()" class="w-[52px] h-[52px] rounded-full bg-slate-100 text-xl">🕒</button>
-<button class="w-[52px] h-[52px] rounded-full bg-slate-100 text-xl">👤</button>
-<button class="w-[52px] h-[52px] rounded-full bg-slate-100 text-xl">♡</button>
-<button onclick="toggleKeypad()" class="w-[58px] h-[58px] rounded-[18px] bg-[#0056FF] text-white flex items-center justify-center"><svg width="26" height="26" viewBox="0 0 24 24" fill="white"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></button>
-</div>
-</div>
-<nav class="h-[76px] bg-white border-t flex justify-around items-center shrink-0 relative z-20">
-<button class="flex flex-col items-center gap-1 text-[#0056FF] font-bold text-sm">🏠 <span data-t="home">Home</span><span class="w-12 h-1 bg-[#0056FF] rounded-full"></span></button>
-<button class="flex flex-col items-center gap-1 text-slate-500 font-semibold text-sm">🕒 <span data-t="history">History</span></button>
-<button class="flex flex-col items-center gap-1 text-slate-500 font-semibold text-sm">🛡️ <span data-t="about">About</span></button>
+
+<!-- BOTTOM NAV -->
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="goHome()">
+    <span class="nav-icon">⌂</span>
+    <span data-t="home">الرئيسية</span>
+  </button>
+
+  <button class="nav-btn" onclick="goHistory()">
+    <span class="nav-icon">🕒</span>
+    <span data-t="history">السجل</span>
+  </button>
+
+  <button class="nav-btn" onclick="goAbout()">
+    <span class="nav-icon">🛡️</span>
+    <span data-t="about">حول التطبيق</span>
+  </button>
+
+  <button class="nav-btn" onclick="toggleKeypad()">
+    <span class="nav-icon">▦</span>
+    <span data-t="keypad">الأرقام</span>
+  </button>
 </nav>
-<div id="keypad" class="hidden absolute bottom-0 left-0 right-0 bg-white rounded-t-[28px] p-4 pb-5 shadow-[0_-8px_30px_rgba(0,0,0,0.1)] z-40">
-<div class="w-16 h-1.5 bg-slate-200 rounded-full mx-auto mb-3"></div>
-<button onclick="toggleKeypad()" class="w-full bg-slate-100 rounded-full py-2.5 font-bold text-sm mb-3">🔽 <span data-t="hide">Hide keypad</span></button>
-<div class="grid grid-cols-3 gap-2.5">
-<button onclick="add('1')" class="dial-btn h-[60px] rounded-full bg-slate-100 text-2xl font-bold">1</button>
-<button onclick="add('2')" class="dial-btn h-[60px] rounded-full bg-slate-100 text-2xl font-bold">2<span class="block text-[11px] text-slate-500">ABC</span></button>
-<button onclick="add('3')" class="dial-btn h-[60px] rounded-full bg-slate-100 text-2xl font-bold">3<span class="block text-[11px] text-slate-500">DEF</span></button>
-<button onclick="add('4')" class="dial-btn h-[60px] rounded-full bg-slate-100 text-2xl font-bold">4<span class="block text-[11px] text-slate-500">GHI</span></button>
-<button onclick="add('5')" class="dial-btn h-[60px] rounded-full bg-slate-100 text-2xl font-bold">5<span class="block text-[11px] text-slate-500">JKL</span></button>
-<button onclick="add('6')" class="dial-btn h-[60px] rounded-full bg-slate-100 text-2xl font-bold">6<span class="block text-[11px] text-slate-500">MNO</span></button>
-<button onclick="add('7')" class="dial-btn h-[60px] rounded-full bg-slate-100 text-2xl font-bold">7<span class="block text-[11px] text-slate-500">PQRS</span></button>
-<button onclick="add('8')" class="dial-btn h-[60px] rounded-full bg-slate-100 text-2xl font-bold">8<span class="block text-[11px] text-slate-500">TUV</span></button>
-<button onclick="add('9')" class="dial-btn h-[60px] rounded-full bg-slate-100 text-2xl font-bold">9<span class="block text-[11px] text-slate-500">WXYZ</span></button>
-<button onclick="add('*')" class="dial-btn h-[60px] rounded-full bg-slate-100 text-2xl font-bold">*</button>
-<button onclick="add('0')" class="dial-btn h-[60px] rounded-full bg-slate-100 text-2xl font-bold">0<span class="block text-[11px] text-slate-500">+</span></button>
-<button onclick="add('#')" class="dial-btn h-[60px] rounded-full bg-slate-100 text-2xl font-bold">#</button>
+
+<!-- KEYPAD -->
+
+<div id="keypad" class="hidden">
+
+  <div class="handle"></div>
+
+  <button class="hide-keypad" onclick="toggleKeypad()">
+    ↓ <span data-t="hide">إخفاء لوحة الأرقام</span>
+  </button>
+
+  <div class="dial-grid">
+    <button class="dial-btn" onclick="add('1')">1</button>
+    <button class="dial-btn" onclick="add('2')">2<small>ABC</small></button>
+    <button class="dial-btn" onclick="add('3')">3<small>DEF</small></button>
+
+    <button class="dial-btn" onclick="add('4')">4<small>GHI</small></button>
+    <button class="dial-btn" onclick="add('5')">5<small>JKL</small></button>
+    <button class="dial-btn" onclick="add('6')">6<small>MNO</small></button>
+
+    <button class="dial-btn" onclick="add('7')">7<small>PQRS</small></button>
+    <button class="dial-btn" onclick="add('8')">8<small>TUV</small></button>
+    <button class="dial-btn" onclick="add('9')">9<small>WXYZ</small></button>
+
+    <button class="dial-btn" onclick="add('*')">*</button>
+    <button class="dial-btn" onclick="add('0')">0<small>+</small></button>
+    <button class="dial-btn" onclick="add('#')">#</button>
+  </div>
+
+  <div class="dial-actions">
+    <button class="delete-key" onclick="removeLast()">⌫</button>
+    <button class="call-key" onclick="searchNumber()">☎</button>
+  </div>
+
 </div>
-<div class="flex gap-3 mt-3">
-<button onclick="removeLast()" class="flex-1 h-[60px] rounded-full bg-slate-100 text-2xl">⌫</button>
-<button onclick="searchNumber()" class="flex-[1.4] h-[60px] rounded-full bg-green-500 text-white text-2xl">☎</button>
+
 </div>
-</div>
-</div>
+
 <script>
-let lang = localStorage.getItem("tc_lang") || "en";
+
+/* LANGUAGE */
+
+let lang = localStorage.getItem("tc_lang") || "ar";
+
 const input = document.getElementById("number");
+
 const words = {
-en:{whatsapp:"Open WhatsApp",report:"Report Number",recent:"Recent Searches",home:"Home",history:"History",about:"About",paste:"Paste",hide:"Hide keypad",seeAll:"See all",international:"International",empty:"No searches yet",empty2:"Search a number to see it here - no fake numbers",unknown:"Unknown number",enter:"Enter a number first",confirm:"Report this number?",copied:"Copied!",forAll:"🌍 For all countries - Tunisia • France • India • Germany • USA • UK"},
-ar:{whatsapp:"افتح واتساب",report:"رقم التقرير",recent:"عمليات البحث الأخيرة",home:"الرئيسية",history:"السجل",about:"حول",paste:"لصق",hide:"اخفي لوحة المفاتيح",seeAll:"عرض الكل",international:"دولي",empty:"مازال ما عندك حتى بحث",empty2:"ابحث عن رقم باش يظهر هنا - من غير أرقام وهمية",unknown:"رقم غير معروف",enter:"اكتب رقم أولاً",confirm:"هل تريد الإبلاغ عن هذا الرقم؟",copied:"تم النسخ!",forAll:"🌍 لكل الدول - تونس • فرنسا • الهند • ألمانيا • أمريكا • بريطانيا"},
-fr:{whatsapp:"Ouvrir WhatsApp",report:"Signaler",recent:"Recherches récentes",home:"Accueil",history:"Historique",about:"À propos",paste:"Coller",hide:"Masquer le clavier",seeAll:"Voir tout",international:"International",empty:"Aucune recherche",empty2:"Recherchez un numéro - pas de faux numéros",unknown:"Numéro inconnu",enter:"Entrez un numéro",confirm:"Signaler ce numéro ?",copied:"Copié !",forAll:"🌍 Pour tous les pays - Tunisie • France • Inde • Allemagne • USA • UK"},
-hi:{whatsapp:"WhatsApp खोलें",report:"नंबर रिपोर्ट करें",recent:"हाल की खोजें",home:"होम",history:"इतिहास",about:"बारे में",paste:"पेस्ट",hide:"कीपैड छिपाएं",seeAll:"सभी देखें",international:"अंतर्राष्ट्रीय",empty:"अभी कोई खोज नहीं",empty2:"नंबर खोजें - कोई नकली नंबर नहीं",unknown:"अज्ञात नंबर",enter:"पहले नंबर डालें",confirm:"इस नंबर की रिपोर्ट करें?",copied:"कॉपी हो गया!",forAll:"🌍 सभी देशों के लिए - ट्यूनीशिया • फ्रांस • भारत • जर्मनी • USA • UK"},
-de:{whatsapp:"WhatsApp öffnen",report:"Nummer melden",recent:"Letzte Suchanfragen",home:"Startseite",history:"Verlauf",about:"Über uns",paste:"Einfügen",hide:"Tastatur ausblenden",seeAll:"Alle ansehen",international:"International",empty:"Noch keine Suchanfragen",empty2:"Nummer suchen - keine Fake-Nummern",unknown:"Unbekannte Nummer",enter:"Bitte Nummer eingeben",confirm:"Diese Nummer melden?",copied:"Kopiert!",forAll:"🌍 Für alle Länder - Tunesien • Frankreich • Indien • Deutschland • USA • UK"}
+
+ar:{
+paste:"لصق",
+whatsapp:"افتح واتساب",
+report:"التبليغ عن رقم",
+recent:"عمليات البحث الأخيرة",
+home:"الرئيسية",
+history:"السجل",
+about:"حول التطبيق",
+keypad:"الأرقام",
+hide:"إخفاء لوحة الأرقام",
+clear:"مسح الكل",
+empty:"لا توجد عمليات بحث بعد",
+empty2:"ابحث عن رقم هاتف ليظهر هنا",
+unknown:"رقم غير معروف في قاعدة البيانات",
+enter:"أدخل رقم هاتف أولاً",
+confirm:"هل تريد التبليغ عن هذا الرقم؟",
+demo:"التبليغ غير متصل بالخادم حالياً. هذه نسخة تجريبية.",
+copied:"تم نسخ الرقم",
+forAll:"🌍 لجميع الدول - تونس • فرنسا • ألمانيا • أمريكا • بريطانيا",
+all:"هل تريد مسح جميع عمليات البحث؟",
+aboutText:"TuniCall - تطبيق للبحث عن الأرقام والإبلاغ عنها."
+},
+
+en:{
+paste:"Paste",
+whatsapp:"Open WhatsApp",
+report:"Report Number",
+recent:"Recent Searches",
+home:"Home",
+history:"History",
+about:"About",
+keypad:"Keypad",
+hide:"Hide Keypad",
+clear:"Clear all",
+empty:"No searches yet",
+empty2:"Search a phone number to see it here",
+unknown:"Unknown number in database",
+enter:"Enter a phone number first",
+confirm:"Do you want to report this number?",
+demo:"Reporting is not connected to a server yet. This is a demo.",
+copied:"Number copied",
+forAll:"🌍 All countries - Tunisia • France • Germany • USA • UK",
+all:"Clear all searches?",
+aboutText:"TuniCall - Search and report phone numbers."
+},
+
+fr:{
+paste:"Coller",
+whatsapp:"Ouvrir WhatsApp",
+report:"Signaler un numéro",
+recent:"Recherches récentes",
+home:"Accueil",
+history:"Historique",
+about:"À propos",
+keypad:"Clavier",
+hide:"Masquer le clavier",
+clear:"Tout effacer",
+empty:"Aucune recherche",
+empty2:"Recherchez un numéro pour le voir ici",
+unknown:"Numéro inconnu dans la base",
+enter:"Entrez un numéro",
+confirm:"Signaler ce numéro ?",
+demo:"Signalement non connecté au serveur. Version démo.",
+copied:"Numéro copié",
+forAll:"🌍 Tous les pays - Tunisie • France • Allemagne • USA • UK",
+all:"Effacer toutes les recherches ?",
+aboutText:"TuniCall - Recherche et signalement de numéros."
+},
+
+de:{
+paste:"Einfügen",
+whatsapp:"WhatsApp öffnen",
+report:"Nummer melden",
+recent:"Letzte Suchanfragen",
+home:"Startseite",
+history:"Verlauf",
+about:"Über uns",
+keypad:"Tastenfeld",
+hide:"Tastatur ausblenden",
+clear:"Alles löschen",
+empty:"Keine Suchanfragen",
+empty2:"Suchen Sie eine Nummer",
+unknown:"Unbekannte Nummer",
+enter:"Bitte Nummer eingeben",
+confirm:"Diese Nummer melden?",
+demo:"Meldungen sind noch nicht mit einem Server verbunden.",
+copied:"Nummer kopiert",
+forAll:"🌍 Alle Länder - Tunesien • Frankreich • Deutschland • USA • UK",
+all:"Alle Suchanfragen löschen?",
+aboutText:"TuniCall - Telefonnummern suchen und melden."
+},
+
+hi:{
+paste:"पेस्ट",
+whatsapp:"WhatsApp खोलें",
+report:"नंबर रिपोर्ट करें",
+recent:"हाल की खोजें",
+home:"होम",
+history:"इतिहास",
+about:"जानकारी",
+keypad:"कीपैड",
+hide:"कीपैड छिपाएं",
+clear:"सभी हटाएं",
+empty:"अभी कोई खोज नहीं",
+empty2:"यहां देखने के लिए नंबर खोजें",
+unknown:"अज्ञात नंबर",
+enter:"पहले नंबर डालें",
+confirm:"इस नंबर की रिपोर्ट करें?",
+demo:"रिपोर्ट सर्वर से जुड़ी नहीं है। यह डेमो है।",
+copied:"नंबर कॉपी हो गया",
+forAll:"🌍 सभी देशों के लिए - ट्यूनीशिया • फ्रांस • जर्मनी • USA • UK",
+all:"सभी खोजें हटाएं?",
+aboutText:"TuniCall - नंबर खोजें और रिपोर्ट करें।"
+}
+
 };
-const labels = {en:"EN",ar:"العربية",fr:"FR",hi:"हिन्दी",de:"DE"};
-function toggleLangMenu(){document.getElementById("lang-menu").classList.toggle("hidden");}
-document.addEventListener("click",function(e){let m=document.getElementById("lang-menu");let b=document.getElementById("lang-btn");if(m && !m.classList.contains("hidden") && !m.contains(e.target) && !b.contains(e.target)) m.classList.add("hidden");});
-function detectCountry(n){if(!n) return "🌍 "+words[lang].international; if(n.startsWith("+216")||n.startsWith("216")||(n.length===8&&/^\d+$/.test(n))) return "🇹🇳 Tunisia"; if(n.startsWith("+33")) return "🇫🇷 France"; if(n.startsWith("+91")) return "🇮🇳 India"; if(n.startsWith("+49")) return "🇩🇪 Germany"; if(n.startsWith("+1")) return "🇺🇸 USA"; if(n.startsWith("+44")) return "🇬🇧 UK"; if(n.startsWith("+213")) return "🇩🇿 Algeria"; if(n.startsWith("+212")) return "🇲🇦 Morocco"; return "🌍 "+words[lang].international;}
-function toggleKeypad(){document.getElementById("keypad").classList.toggle("hidden");}
-function add(v){input.value+=v;}
-function removeLast(){input.value=input.value.slice(0,-1);}
-async function pasteNumber(){try{let t=await navigator.clipboard.readText(); if(t) input.value=t.replace(/[^\d+]/g,""); else input.focus();}catch(e){input.focus();}}
-function copyNumber(n){navigator.clipboard.writeText(n).then(()=>alert(words[lang].copied+" : "+n));}
-function deleteOne(n){let h=getH().filter(x=>x.number!==n); localStorage.setItem("tc_history",JSON.stringify(h)); render();}
-function clearAll(){if(confirm("Clear all?")){localStorage.removeItem("tc_history"); render();}}
-function getH(){try{return JSON.parse(localStorage.getItem("tc_history")||"[]")}catch(e){return[]}}
-function render(){let h=getH(); let box=document.getElementById("history"); if(!h.length){box.innerHTML=`<div class="bg-white rounded-3xl p-7 text-center text-slate-400 leading-relaxed">☎<br><b>${words[lang].empty}</b><br>${words[lang].empty2}</div>`; return;} box.innerHTML=h.map(i=>{let c=i.country||detectCountry(i.number); return `<div class="flex items-center gap-3 bg-white rounded-3xl p-3 border border-slate-100"><div class="w-[58px] h-[58px] rounded-full bg-blue-50 flex items-center justify-center text-xl shrink-0">☎</div><div class="flex-1 min-w-0"><b dir="ltr" class="block text-[17px]">${i.number}</b><small class="text-slate-400">📍 ${c}</small><small class="block text-slate-400">${words[lang].unknown}</small></div><button onclick="copyNumber('${i.number}')" class="w-10 h-10 rounded-full bg-slate-100">📋</button><button onclick="deleteOne('${i.number}')" class="w-10 h-10 rounded-full bg-pink-100">🗑️</button></div>`}).join("");}
-function searchNumber(){let raw=input.value.trim(); if(!raw) return alert(words[lang].enter); let clean=raw.replace(/[^\d+]/g,""); let country=detectCountry(clean); let h=getH().filter(x=>x.number!==clean); h.unshift({number:clean,country}); localStorage.setItem("tc_history",JSON.stringify(h.slice(0,30))); document.getElementById("result").innerHTML=`<div class="flex items-center gap-3 bg-white rounded-3xl p-3 border"><div class="w-[58px] h-[58px] rounded-full bg-blue-50 flex items-center justify-center text-xl">☎</div><div class="flex-1"><b dir="ltr">${clean}</b><br><small class="text-slate-400">📍 ${country} - ${words[lang].unknown}</small></div><button onclick="copyNumber('${clean}')" class="w-10 h-10 rounded-full bg-slate-100">📋</button></div>`; document.getElementById("keypad").classList.add("hidden"); render();}
-function openWhatsApp(){let n=input.value.replace(/\D/g,""); if(!n) return alert(words[lang].enter); window.open("https://wa.me/"+n,"_blank");}
-function reportNumber(){if(!input.value.trim()) return alert(words[lang].enter); if(confirm(words[lang].confirm)) alert("Report saved");}
-function goHome(){document.getElementById("main-scroll").scrollTo({top:0,behavior:"smooth"});}
-function setLang(v){lang=v; localStorage.setItem("tc_lang",v); document.getElementById("lang-label").textContent=labels[v]; document.getElementById("lang-menu").classList.add("hidden"); document.querySelectorAll("[data-t]").forEach(e=>e.textContent=words[lang][e.dataset.t]); input.placeholder = lang==="ar"?"ابحث عن رقم هاتف...":lang==="fr"?"Rechercher un numéro...":lang==="hi"?"फ़ोन नंबर खोजें...":lang==="de"?"Telefonnummer suchen...":"Search a phone number..."; render();}
-document.getElementById("lang-label").textContent=labels[lang];
-document.querySelectorAll("[data-t]").forEach(e=>e.textContent=words[lang][e.dataset.t]);
-input.placeholder = lang==="ar"?"ابحث عن رقم هاتف...":lang==="fr"?"Rechercher un numéro...":lang==="hi"?"फ़ोन नंबर खोजें...":lang==="de"?"Telefonnummer suchen...":"Search a phone number...";
-render();
-</script>
-</body>
-</html>
+
+const labels = {
+ar:"العربية",
+en:"EN",
+fr:"FR",
+de:"DE",
+hi:"हिन्दी"
+};
+
+function t(key){
+  return words[lang][key] || words.en[key] || key;
+}
+
+function applyLanguage(){
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.getElementById("lang-label").textContent = labels[lang];
+
+  document.querySelectorAll("[data-t]").forEach(el=>{
+    el.textContent = t(el.dataset.t);
+  });
+
+  input.placeholder =
+    lang === "ar" ? "ابحث عن رقم هاتف..." :
+    lang === "fr" ? "Rechercher un numéro..." :
+    lang === "hi" ? "फ़ोन नंबर खोजें..." :
+    lang === "de" ? "Telefonnummer suchen..." :
+    "Search a phone number...";
+
+  document.getElementById("lang-menu").classList.add("hidden");
+
+  render();
+}
+
+function setLang(v){
+  lang = v;
+  localStorage.setItem("tc_lang",v);
+  applyLanguage();
+}
+
+function toggleLangMenu(){
+  document.getElementById("lang-menu").classList.toggle("hidden");
+}
+
+document.addEventListener("click",e=>{
+  const menu = document.getElementById("lang-menu");
+  const btn = document.getElementById("lang-btn");
+
+  if(!menu.contains(e.target) && !btn.contains(e.target)){
+    menu.classList.add("hidden");
+  }
+});
+
+/* COUNTRY */
+
+function detectCountry(n){
+
+  if(n.startsWith("+216") || n.startsWith("216") ||
+     (n.length===8 && /^\d+$/.test(n)))
+    return "🇹🇳 Tunisia";
+
+  if(n.startsWith("+33") || n.startsWith("33"))
+    return "🇫🇷 France";
+
+  if(n.startsWith("+49") || n.startsWith("49"))
+    return "🇩🇪 Germany";
+
+  if(n.startsWith("+1"))
+    return "🇺🇸 USA";
+
+  if(n.startsWith("+44"))
+    return "🇬🇧 UK";
+
+  if(n.startsWith("+91"))
+    return "🇮🇳 India";
+
+  if(n.startsWith("+213"))
+    return "🇩🇿 Algeria";
+
+  if(n.startsWith("+212"))
+    return "🇲🇦 Morocco";
+
+  return "🌍 International";
+}
+
+/* NUMBER */
+
+function cleanNumber(n){
+  return n.replace(/[^\d+]/g,"");
+}
+
+function add(v){
+  input.value += v;
+}
+
+function removeLast(){
+  input.value = input.value.slice(0,-1);
+}
+
+async function pasteNumber(){
+
+  try{
+    const text = await navigator.clipboard.readText();
+
+    if(text){
+      input.value = cleanNumber(text);
+    }else{
+      input.focus();
+    }
+
+  }catch(e){
+    input.focus();
+  }
+}
+
+async function copyNumber(n){
+
+  try{
+    await navigator.clipboard.writeText(n);
+    alert(t("copied"));
+  }catch(e){
+    alert(n);
+  }
+}
+
+/* HISTORY */
+
+function getH(){
+
+  try{
+    return JSON.parse(localStorage.getItem("tc_history") || "[]");
+  }catch(e){
+    return [];
+  }
+
+}
+
+function saveH(h){
+  localStorage.setItem("tc_history",JSON.stringify(h));
+}
+
+function render(){
+
+  const h = getH();
+  const box = document.getElementById("history");
+
+  if(!h.length){
+
+    box.innerHTML = `
+      <div class="empty-box">
+        <div class="empty-icon">☎</div>
+        <strong>${t("empty")}</strong>
+        <p>${t("empty2")}</p>
+      </div>
+    `;
+
+    return;
+  }
+
+  box.innerHTML = h.map((item,index)=>`
+
+    <div class="history-card">
+
+      <div class="phone-icon">☎</div>
+
+      <div class="history-info">
+        <strong>${escapeHTML(item.number)}</strong>
+        <small>📍 ${escapeHTML(item.country || detectCountry(item.number))}</small>
+        <small>${t("unknown")}</small>
+      </div>
+
+      <div class="history-actions">
+        <button onclick="copyNumber('${escapeJS(item.number)}')">📋</button>
+        <button onclick="deleteOne(${index})">🗑️</button>
+      </div>
+
+    </div>
+
+  `).join("");
+
+}
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function escapeJS(s){
+  return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+}
+
+func
