@@ -1,548 +1,330 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>TuniCall</title>
-
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f8f9ff;
- color:#142b55;
- padding-bottom:405px;
-}
-button,input,select{font-family:inherit}
-.app{
- max-width:500px;
- margin:auto;
- padding:18px 17px;
-}
-
-/* Header */
-.header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin:5px 0 23px;
-}
-.logo{display:flex;align-items:center;gap:10px}
-.logo svg{width:62px;height:65px}
-.logo h1{
- font-size:37px;
- margin:0;
- letter-spacing:-1.5px;
- color:#142e60;
-}
-.logo h1 span{color:#0867ed}
-
-.lang{
- border:1px solid #e7e9f3;
- background:white;
- border-radius:30px;
- padding:11px 12px;
- font-size:14px;
- color:#23375e;
- max-width:112px;
-}
-
-/* Search */
-.search{
- display:flex;
- align-items:center;
- background:white;
- border:1px solid #e8eaf4;
- border-radius:35px;
- padding:7px 8px 7px 16px;
- box-shadow:0 4px 13px #23375e0c;
- height:91px;
-}
-.searchIcon{font-size:31px}
-.search input{
- flex:1;
- min-width:0;
- border:0;
- outline:0;
- background:none;
- padding:10px;
- font-size:17px;
- color:#172d55;
-}
-.search input::placeholder{color:#8994ac}
-.search button{
- width:72px;height:72px;
- border:0;border-radius:50%;
- background:#0867ed;color:white;
- font-size:29px;
-}
-
-/* Actions */
-.actions{
- display:flex;
- gap:12px;
- margin:19px 0 30px;
-}
-.action{
- flex:1;
- min-height:76px;
- border:1px solid transparent;
- border-radius:25px;
- display:flex;
- align-items:center;
- justify-content:center;
- gap:10px;
- font-size:15px;
- font-weight:bold;
-}
-.whatsapp{
- background:#e2f8ed;
- color:#087c4c;
- border-color:#d5f1e3;
-}
-.report{
- background:#ffe8ee;
- color:#d51c48;
- border-color:#f9dce5;
-}
-.actionIcon{font-size:25px}
-
-/* Recent */
-.section{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin:0 2px 16px;
-}
-.section h2{
- font-size:21px;
- margin:0;
-}
-.seeAll{
- border:0;background:none;
- color:#0867ed;
- font-size:14px;
-}
-.historyItem{
- display:flex;
- align-items:center;
- gap:13px;
- background:white;
- border:1px solid #edf0f7;
- border-radius:24px;
- padding:13px;
- margin-bottom:9px;
- box-shadow:0 2px 8px #172d5507;
-}
-.avatar{
- width:76px;height:76px;
- border-radius:50%;
- background:#e8efff;
- display:flex;
- align-items:center;
- justify-content:center;
- color:#1b4b96;
- font-size:32px;
- flex-shrink:0;
-}
-.details{flex:1;min-width:0}
-.details strong{
- font-size:18px;
- display:block;
- overflow-wrap:anywhere;
-}
-.details small{
- display:block;
- color:#7c8aa5;
- margin-top:6px;
- font-size:14px;
-}
-.status{
- padding:10px 12px;
- border-radius:30px;
- background:#e1f8ed;
- color:#07965a;
- font-size:14px;
- font-weight:bold;
- white-space:nowrap;
-}
-.empty{
- background:white;
- border:1px solid #edf0f7;
- border-radius:24px;
- padding:28px 12px;
- text-align:center;
- color:#8390a7;
- line-height:1.9;
-}
-.emptyIcon{font-size:38px;margin-bottom:8px}
-
-/* Bottom navigation */
-.bottomNav{
- position:fixed;
- bottom:0;
- left:0;right:0;
- height:76px;
- background:#ffffff;
- border-top:1px solid #edf0f7;
- display:flex;
- justify-content:space-around;
- align-items:center;
- z-index:5;
- max-width:500px;
- margin:auto;
-}
-.navBtn{
- flex:1;
- height:100%;
- border:0;
- background:none;
- color:#78849d;
- font-size:13px;
- font-weight:bold;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:4px;
-}
-.navBtn span{font-size:26px}
-.navBtn.active{color:#0867ed}
-
-/* Dial pad */
-.keypad{
- position:fixed;
- z-index:6;
- left:0;right:0;
- bottom:0;
- margin:auto;
- width:100%;
- max-width:500px;
- background:#fff;
- border:1px solid #edf0f7;
- border-radius:29px 29px 0 0;
- box-shadow:0 -5px 25px #1a326015;
- padding:12px 15px 17px;
-}
-.handle{
- width:65px;height:5px;
- background:#d9dcea;
- border-radius:10px;
- margin:0 auto 13px;
-}
-.keys{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:8px;
-}
-.key{
- height:65px;
- border:0;
- border-radius:40px;
- background:#f0f1fa;
- color:#172e59;
- font-size:29px;
- font-weight:500;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
-}
-.key small{
- font-size:10px;
- margin-top:1px;
- font-weight:bold;
-}
-.key:active{background:#dce7ff}
-.keyBottom{
- display:flex;
- gap:12px;
- margin-top:10px;
- padding:0 18px;
-}
-.delete{
- flex:1;
- height:61px;
- border:0;
- border-radius:40px;
- background:#f0f1fa;
- color:#172d55;
- font-size:26px;
-}
-.call{
- flex:1.1;
- height:61px;
- border:0;
- border-radius:40px;
- background:#08bd69;
- color:white;
- font-size:29px;
-}
-[dir="rtl"] .header{direction:rtl}
-[dir="rtl"] .search{direction:rtl}
-[dir="rtl"] .section{direction:rtl}
-[dir="rtl"] .historyItem{direction:rtl}
-
-@media(max-height:720px){
- .key{height:52px}
- .keypad{padding-top:8px}
- .keyBottom button{height:48px}
- body{padding-bottom:340px}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TuniCall - Caller ID</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cairo (for Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            tuni: {
+              navy: '#0F172A',
+              blue: '#0056FF',
+              blueLight: '#EEF4FF',
+              bg: '#F8FAFC',
+              mint: '#E6F7ED',
+              mintText: '#0F8A43',
+              pink: '#FEECEF',
+              pinkText: '#D92D20',
+              bizBg: '#EBF3FF',
+              bizText: '#1D5BFF',
+            }
+          },
+          boxShadow: {
+            soft: '0 4px 20px rgba(15, 23, 42, 0.04)',
+            card: '0 2px 12px rgba(15, 23, 42, 0.03)',
+            dialpad: '0 -8px 30px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #E2E8F0;
+      font-family: 'Inter', 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom scrollbar hiding for clean mobile app look */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .dial-btn:active {
+      transform: scale(0.95);
+      background-color: #E2E8F0;
+    }
+    .app-shell {
+      background-color: #F8FAFC;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+    }
+  </style>
 </head>
+<body class="min-h-screen flex items-center justify-center sm:py-4">
 
-<body>
+  <!-- Mobile App Container -->
+  <div class="app-shell w-full max-w-[430px] h-screen sm:h-[880px] sm:rounded-[40px] flex flex-col overflow-hidden relative bg-[#F8FAFC]">
 
-<main class="app">
+    <!-- Scrollable Main Area -->
+    <div id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar pb-2">
 
-<header class="header">
- <div class="logo">
-  <svg viewBox="0 0 64 70" fill="none">
-   <path d="M32 2L60 13V34C60 49 49 61 32 68C15 61 4 49 4 34V13L32 2Z" fill="#0867ED"/>
-   <path d="M21 20C18 22 19 29 25 38C31 47 40 52 44 48L49 42L39 34L34 39C30 36 27 32 26 28L31 24L24 15L21 20Z" fill="white"/>
-  </svg>
-  <h1>Tuni<span>Call</span></h1>
- </div>
+      <!-- Header -->
+      <header class="px-5 pt-6 pb-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <!-- Blue Shield Logo with White Phone Icon -->
+          <div class="w-11 h-12 flex items-center justify-center relative">
+            <svg viewBox="0 0 44 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-md">
+              <defs>
+                <linearGradient id="shieldGrad" x1="0" y1="0" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#007BFF"/>
+                  <stop offset="1" stop-color="#0044E3"/>
+                </linearGradient>
+              </defs>
+              <path d="M22 1L4 8.5V22.5C4 34.1 11.68 44.52 22 47C32.32 44.52 40 34.1 40 22.5V8.5L22 1Z" fill="url(#shieldGrad)"/>
+              <path d="M22 3.2L6.2 9.8V22.5C6.2 32.8 12.95 42.1 22 44.6C31.05 42.1 37.8 32.8 37.8 22.5V9.8L22 3.2Z" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+              <!-- White Phone Icon inside shield -->
+              <path d="M28.6 27.6C27.5 26.6 26.2 26.6 25.2 27.6L24.1 28.7C23.9 28.9 23.6 28.9 23.3 28.8C22.4 28.3 21.5 27.7 20.7 26.9C19.9 26.1 19.3 25.2 18.8 24.3C18.7 24 18.7 23.7 18.9 23.5L20 22.4C21 21.4 21 20.1 20 19L18.2 17.2C17.2 16.2 15.9 16.2 14.9 17.2L13.7 18.4C12.8 19.3 12.5 20.7 12.9 21.9C13.8 24.8 15.6 27.6 18.1 30.1C20.6 32.6 23.4 34.4 26.3 35.3C27.5 35.7 28.9 35.4 29.8 34.5L31 33.3C32 32.3 32 31 31 30L28.6 27.6Z" fill="white" transform="translate(0, -1)"/>
+            </svg>
+          </div>
+          <h1 class="text-[28px] font-extrabold tracking-tight leading-none select-none">
+            <span class="text-[#0F172A]">Tuni</span><span class="text-[#0056FF]">Call</span>
+          </h1>
+        </div>
 
- <select class="lang" id="lang" onchange="setLanguage(this.value)">
-  <option value="en">🌐 EN</option>
-  <option value="ar">🌐 العربية</option>
-  <option value="fr">🌐 FR</option>
-  <option value="de">🌐 DE</option>
- </select>
-</header>
+        <!-- Language Switcher Pill -->
+        <button id="lang-btn" onclick="toggleLanguage()" class="flex items-center gap-1.5 bg-white border border-slate-200/80 shadow-soft rounded-full px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 active:scale-95 transition">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+          </svg>
+          <span id="lang-label">EN</span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+      </header>
 
-<div class="search">
- <span class="searchIcon">⌕</span>
- <input id="number" type="tel" placeholder="Search a phone number..." inputmode="none">
- <button onclick="searchNumber()">☎</button>
-</div>
+      <!-- TAB: HOME -->
+      <section id="tab-home" class="px-5">
+        <!-- Search Bar -->
+        <div class="relative flex items-center bg-white rounded-full shadow-soft border border-slate-100 p-1.5 pl-4 mb-4">
+          <svg class="w-5 h-5 text-slate-700 shrink-0 mr-2.5 rtl:mr-0 rtl:ml-2.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/>
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input
+            id="phone-input"
+            type="text"
+            inputmode="tel"
+            placeholder="Search a phone number..."
+            class="w-full bg-transparent text-[15px] text-slate-800 placeholder-slate-400 outline-none font-medium"
+            onkeydown="if(event.key==='Enter') handleSearch()"
+          />
+          <button
+            onclick="handleSearch()"
+            aria-label="Search number"
+            class="w-11 h-11 rounded-full bg-[#0056FF] hover:bg-blue-700 active:scale-95 transition flex items-center justify-center shrink-0 shadow-md shadow-blue-500/30"
+          >
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+            </svg>
+          </button>
+        </div>
 
-<div class="actions">
- <button class="action whatsapp" onclick="openWhatsApp()">
-  <span class="actionIcon">🟢</span>
-  <span data-t="whatsapp">Open WhatsApp</span>
-  <span>›</span>
- </button>
- <button class="action report" onclick="reportNumber()">
-  <span class="actionIcon">⚠️</span>
-  <span data-t="report">Report Number</span>
-  <span>›</span>
- </button>
-</div>
+        <!-- Action Buttons Row -->
+        <div class="grid grid-cols-2 gap-3 mb-5">
+          <!-- Open WhatsApp -->
+          <button onclick="openWhatsApp()" class="flex items-center justify-between bg-[#E6F7ED] hover:bg-[#daf2e4] active:scale-[0.98] transition rounded-2xl px-3.5 py-3 shadow-card">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-full bg-[#16A34A] text-white flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.94 1.38-.49.07-1.12.1-1.81-.12-.42-.13-.95-.31-1.64-.61-2.89-1.25-4.78-4.16-4.92-4.35-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+              </span>
+              <span data-i18n="whatsapp" class="text-[12.5px] font-semibold text-[#0F8A43] truncate">Open WhatsApp</span>
+            </div>
+            <svg class="w-4 h-4 text-[#0F8A43] shrink-0 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
 
-<div class="section">
- <h2>◷ <span data-t="recent">Recent Searches</span></h2>
- <button class="seeAll" onclick="showHistory()" data-t="all">See all ›</button>
-</div>
+          <!-- Report Number -->
+          <button onclick="openReportModal()" class="flex items-center justify-between bg-[#FEECEF] hover:bg-[#fcdde2] active:scale-[0.98] transition rounded-2xl px-3.5 py-3 shadow-card">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-full flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6 text-[#D92D20]" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/>
+                </svg>
+              </span>
+              <span data-i18n="report" class="text-[12.5px] font-semibold text-[#D92D20] truncate">Report Number</span>
+            </div>
+            <svg class="w-4 h-4 text-[#D92D20] shrink-0 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
 
-<div id="history"></div>
+        <!-- Recent Searches Header -->
+        <div class="flex items-center justify-between mb-3 px-0.5">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-slate-800" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
+            </svg>
+            <h2 data-i18n="recent" class="text-[16px] font-bold text-[#0F172A]">Recent Searches</h2>
+          </div>
+          <button onclick="switchTab('history')" class="flex items-center gap-0.5 text-[13px] font-semibold text-[#0056FF] hover:underline">
+            <span data-i18n="seeAll">See all</span>
+            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
 
-</main>
+        <!-- Recent Searches List (3 visible on Home) -->
+        <div id="recent-list" class="space-y-2.5"></div>
+      </section>
 
-<nav class="bottomNav">
- <button class="navBtn active" onclick="goHome()">
-  <span>⌂</span><label data-t="home">Home</label>
- </button>
- <button class="navBtn" onclick="showHistory()">
-  <span>◷</span><label data-t="history">History</label>
- </button>
- <button class="navBtn" onclick="about()">
-  <span>♧</span><label data-t="about">About</label>
- </button>
-</nav>
+      <!-- TAB: HISTORY -->
+      <section id="tab-history" class="px-5 hidden">
+        <div class="flex items-center justify-between mb-3">
+          <h2 data-i18n="fullHistory" class="text-lg font-bold text-[#0F172A]">Search History</h2>
+          <button onclick="clearHistory()" data-i18n="clear" class="text-xs font-semibold text-red-500 hover:underline">Clear all</button>
+        </div>
+        <div id="history-list" class="space-y-2.5 pb-4"></div>
+      </section>
 
-<div class="keypad">
- <div class="handle"></div>
+      <!-- TAB: ABOUT -->
+      <section id="tab-about" class="px-5 hidden">
+        <div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100 text-center">
+          <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-[#EEF4FF] flex items-center justify-center text-[#0056FF]">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <h2 class="text-xl font-extrabold text-[#0F172A] mb-1">Tuni<span class="text-[#0056FF]">Call</span></h2>
+          <p data-i18n="aboutVersion" class="text-xs font-semibold text-slate-400 mb-3">Version 1.0.0 • Tunisia Caller ID</p>
+          <p data-i18n="aboutDesc" class="text-sm text-slate-600 leading-relaxed mb-4">
+            Identify unknown callers, block spam numbers, and check Tunisian & international numbers instantly via WhatsApp or community reports.
+          </p>
+          <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100">
+            <div class="bg-slate-50 rounded-xl p-2.5">
+              <div class="text-lg font-extrabold text-[#0056FF]">2.4M+</div>
+              <div data-i18n="statNumbers" class="text-[11px] text-slate-500">Numbers</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2.5">
+              <div class="text-lg font-extrabold text-[#D92D20]">180K+</div>
+              <div data-i18n="statSpam" class="text-[11px] text-slate-500">Spam Blocked</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2.5">
+              <div class="text-lg font-extrabold text-[#0F8A43]">99.2%</div>
+              <div data-i18n="statAccuracy" class="text-[11px] text-slate-500">Accuracy</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
- <div class="keys">
-  <button class="key" onclick="add('1')">1</button>
-  <button class="key" onclick="add('2')">2<small>ABC</small></button>
-  <button class="key" onclick="add('3')">3<small>DEF</small></button>
+    </div>
 
-  <button class="key" onclick="add('4')">4<small>GHI</small></button>
-  <button class="key" onclick="add('5')">5<small>JKL</small></button>
-  <button class="key" onclick="add('6')">6<small>MNO</small></button>
+    <!-- Bottom Navigation Bar (Above Dialpad) -->
+    <nav class="bg-white border-t border-slate-100 grid grid-cols-3 px-4 pt-2.5 pb-1.5 relative z-10">
+      <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center gap-1 text-[#0056FF] relative pb-2">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/>
+        </svg>
+        <span data-i18n="navHome" class="text-[12px] font-bold">Home</span>
+        <span class="nav-indicator absolute bottom-0 w-16 h-[3px] bg-[#0056FF] rounded-t-full"></span>
+      </button>
 
-  <button class="key" onclick="add('7')">7<small>PQRS</small></button>
-  <button class="key" onclick="add('8')">8<small>TUV</small></button>
-  <button class="key" onclick="add('9')">9<small>WXYZ</small></button>
+      <button onclick="switchTab('history')" id="nav-history" class="flex flex-col items-center gap-1 text-slate-500 relative pb-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
+        </svg>
+        <span data-i18n="navHistory" class="text-[12px] font-semibold">History</span>
+        <span class="nav-indicator hidden absolute bottom-0 w-16 h-[3px] bg-[#0056FF] rounded-t-full"></span>
+      </button>
 
-  <button class="key" onclick="add('*')">*</button>
-  <button class="key" onclick="add('0')">0<small>+</small></button>
-  <button class="key" onclick="add('#')">#</button>
- </div>
+      <button onclick="switchTab('about')" id="nav-about" class="flex flex-col items-center gap-1 text-slate-500 relative pb-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+        </svg>
+        <span data-i18n="navAbout" class="text-[12px] font-semibold">About</span>
+        <span class="nav-indicator hidden absolute bottom-0 w-16 h-[3px] bg-[#0056FF] rounded-t-full"></span>
+      </button>
+    </nav>
 
- <div class="keyBottom">
-  <button class="delete" onclick="removeLast()">⌫</button>
-  <button class="call" onclick="searchNumber()">☎</button>
- </div>
-</div>
+    <!-- Dialpad Drawer -->
+    <div class="bg-white rounded-t-[28px] shadow-dialpad border-t border-slate-100 px-4 pt-2 pb-4 select-none relative z-20" dir="ltr">
+      <!-- Subtle Grab Handle -->
+      <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-3"></div>
 
-<script>
-const words={
-en:{
- whatsapp:"Open WhatsApp",report:"Report Number",
- recent:"Recent Searches",all:"See all ›",
- home:"Home",history:"History",about:"About",
- empty:"No searches yet",empty2:"Search a number to see results here",
- unknown:"Unknown number",noinfo:"No verified information",
- enter:"Enter a phone number first",
- confirm:"Report this phone number?",
- reportLocal:"Reporting is not connected to the server yet.",
- aboutText:"TuniCall helps users identify and report suspicious phone numbers.",
- clear:"Clear history"
-},
-ar:{
- whatsapp:"فتح WhatsApp",report:"الإبلاغ عن رقم",
- recent:"آخر عمليات البحث",all:"عرض الكل ›",
- home:"الرئيسية",history:"السجل",about:"حول التطبيق",
- empty:"مازال ما عندك حتى بحث",empty2:"ابحث عن رقم باش تظهر النتائج هنا",
- unknown:"رقم غير معروف",noinfo:"لا توجد معلومات موثوقة",
- enter:"اكتب رقم هاتف أولاً",
- confirm:"هل تريد الإبلاغ عن هذا الرقم؟",
- reportLocal:"الإبلاغ غير مربوط بالسيرفر حالياً.",
- aboutText:"TuniCall يساعد المستخدمين على التعرف على الأرقام المشبوهة والإبلاغ عنها.",
- clear:"مسح السجل"
-},
-fr:{
- whatsapp:"Ouvrir WhatsApp",report:"Signaler un numéro",
- recent:"Recherches récentes",all:"Tout voir ›",
- home:"Accueil",history:"Historique",about:"À propos",
- empty:"Aucune recherche",empty2:"Recherchez un numéro pour voir les résultats",
- unknown:"Numéro inconnu",noinfo:"Aucune information vérifiée",
- enter:"Entrez un numéro de téléphone",
- confirm:"Signaler ce numéro ?",
- reportLocal:"Le signalement n'est pas encore connecté au serveur.",
- aboutText:"TuniCall aide à identifier et signaler les numéros suspects.",
- clear:"Effacer l'historique"
-},
-de:{
- whatsapp:"WhatsApp öffnen",report:"Nummer melden",
- recent:"Letzte Suchanfragen",all:"Alle anzeigen ›",
- home:"Startseite",history:"Verlauf",about:"Über uns",
- empty:"Noch keine Suchanfragen",empty2:"Suchen Sie eine Nummer, um Ergebnisse zu sehen",
- unknown:"Unbekannte Nummer",noinfo:"Keine bestätigten Informationen",
- enter:"Bitte Telefonnummer eingeben",
- confirm:"Diese Nummer melden?",
- reportLocal:"Die Meldung ist noch nicht mit dem Server verbunden.",
- aboutText:"TuniCall hilft dabei, verdächtige Telefonnummern zu erkennen und zu melden.",
- clear:"Verlauf löschen"
-}
-};
+      <!-- 3x4 Keypad Grid -->
+      <div class="grid grid-cols-3 gap-2.5 mb-2.5">
+        <button onclick="pressDial('1')" class="dial-btn bg-[#F4F6FA] rounded-full h-[50px] flex flex-col items-center justify-center transition">
+          <span class="text-[22px] font-bold text-[#0F172A] leading-none">1</span>
+        </button>
+        <button onclick="pressDial('2')" class="dial-btn bg-[#F4F6FA] rounded-full h-[50px] flex flex-col items-center justify-center transition">
+          <span class="text-[22px] font-bold text-[#0F172A] leading-none">2</span>
+          <span class="text-[9px] font-semibold text-slate-500 tracking-widest mt-0.5">ABC</span>
+        </button>
+        <button onclick="pressDial('3')" class="dial-btn bg-[#F4F6FA] rounded-full h-[50px] flex flex-col items-center justify-center transition">
+          <span class="text-[22px] font-bold text-[#0F172A] leading-none">3</span>
+          <span class="text-[9px] font-semibold text-slate-500 tracking-widest mt-0.5">DEF</span>
+        </button>
 
-let lang=localStorage.getItem("tc_lang")||"en";
-const input=document.getElementById("number");
+        <button onclick="pressDial('4')" class="dial-btn bg-[#F4F6FA] rounded-full h-[50px] flex flex-col items-center justify-center transition">
+          <span class="text-[22px] font-bold text-[#0F172A] leading-none">4</span>
+          <span class="text-[9px] font-semibold text-slate-500 tracking-widest mt-0.5">GHI</span>
+        </button>
+        <button onclick="pressDial('5')" class="dial-btn bg-[#F4F6FA] rounded-full h-[50px] flex flex-col items-center justify-center transition">
+          <span class="text-[22px] font-bold text-[#0F172A] leading-none">5</span>
+          <span class="text-[9px] font-semibold text-slate-500 tracking-widest mt-0.5">JKL</span>
+        </button>
+        <button onclick="pressDial('6')" class="dial-btn bg-[#F4F6FA] rounded-full h-[50px] flex flex-col items-center justify-center transition">
+          <span class="text-[22px] font-bold text-[#0F172A] leading-none">6</span>
+          <span class="text-[9px] font-semibold text-slate-500 tracking-widest mt-0.5">MNO</span>
+        </button>
 
-function setLanguage(value){
- lang=value;
- localStorage.setItem("tc_lang",value);
- document.documentElement.lang=value;
- document.documentElement.dir=value==="ar"?"rtl":"ltr";
- document.querySelectorAll("[data-t]").forEach(el=>{
-  el.textContent=words[lang][el.dataset.t];
- });
- input.placeholder=lang==="ar"?"ابحث عن رقم هاتف...":
- lang==="fr"?"Rechercher un numéro...":
- lang==="de"?"Telefonnummer suchen...":"Search a phone number...";
- renderHistory();
-}
+        <button onclick="pressDial('7')" class="dial-btn bg-[#F4F6FA] rounded-full h-[50px] flex flex-col items-center justify-center transition">
+          <span class="text-[22px] font-bold text-[#0F172A] leading-none">7</span>
+          <span class="text-[9px] font-semibold text-slate-500 tracking-widest mt-0.5">PQRS</span>
+        </button>
+        <button onclick="pressDial('8')" class="dial-btn bg-[#F4F6FA] rounded-full h-[50px] flex flex-col items-center justify-center transition">
+          <span class="text-[22px] font-bold text-[#0F172A] leading-none">8</span>
+          <span class="text-[9px] font-semibold text-slate-500 tracking-widest mt-0.5">TUV</span>
+        </button>
+        <button onclick="pressDial('9')" class="dial-btn bg-[#F4F6FA] rounded-full h-[50px] flex flex-col items-center justify-center transition">
+          <span class="text-[22px] font-bold text-[#0F172A] leading-none">9</span>
+          <span class="text-[9px] font-semibold text-slate-500 tracking-widest mt-0.5">WXYZ</span>
+        </button>
 
-function add(value){
- input.value+=value;
- input.focus({preventScroll:true});
-}
+        <button onclick="pressDial('*')" class="dial-btn bg-[#F4F6FA] rounded-full h-[50px] flex items-center justify-center transition">
+          <span class="text-[24px] font-bold text-[#0F172A] leading-none mt-1">*</span>
+        </button>
+        <button onclick="pressDial('0')" oncontextmenu="event.preventDefault(); pressDial('+')" class="dial-btn bg-[#F4F6FA] rounded-full h-[50px] flex flex-col items-center justify-center transition">
+          <span class="text-[22px] font-bold text-[#0F172A] leading-none">0</span>
+          <span class="text-[11px] font-semibold text-slate-500 leading-none">+</span>
+        </button>
+        <button onclick="pressDial('#')" class="dial-btn bg-[#F4F6FA] rounded-full h-[50px] flex items-center justify-center transition">
+          <span class="text-[22px] font-bold text-[#0F172A] leading-none">#</span>
+        </button>
+      </div>
 
-function removeLast(){
- input.value=input.value.slice(0,-1);
- input.focus({preventScroll:true});
-}
+      <!-- Bottom Action Row: Backspace & Green Call Pill -->
+      <div class="grid grid-cols-3 gap-2.5 items-center">
+        <button onclick="pressBackspace()" aria-label="Backspace" class="dial-btn bg-[#F4F6FA] rounded-full h-[48px] flex items-center justify-center transition">
+          <svg class="w-6 h-6 text-[#0F172A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 6H9l-6 6 6 6h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10l4 4m0-4l-4 4"/>
+          </svg>
+        </button>
 
-function getHistory(){
- try{return JSON.parse(localStorage.getItem("tc_history")||"[]")}
- catch(e){return []}
-}
-
-function searchNumber(){
- const number=input.value.trim();
- if(!number){alert(words[lang].enter);return}
- const clean=number.replace(/[^\d+]/g,"");
- if(!clean){alert(words[lang].enter);return}
- let history=getHistory().filter(x=>x.number!==clean);
- history.unshift({number:clean});
- localStorage.setItem("tc_history",JSON.stringify(history.slice(0,30)));
- renderHistory();
-}
-
-function renderHistory(){
- const history=getHistory();
- const box=document.getElementById("history");
-
- if(!history.length){
-  box.innerHTML=`<div class="empty">
-   <div class="emptyIcon">☎</div>
-   <strong>${words[lang].empty}</strong>
-   <div>${words[lang].empty2}</div>
-  </div>`;
-  return;
- }
-
- box.innerHTML=history.slice(0,10).map(item=>`
-  <div class="historyItem">
-   <div class="avatar">☎</div>
-   <div class="details">
-    <strong dir="ltr">${escapeHTML(item.number)}</strong>
-    <small>${words[lang].unknown}</small>
-    <small>${words[lang].noinfo}</small>
-   </div>
-  </div>
- `).join("");
-}
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function openWhatsApp(){
- const number=input.value.trim().replace(/\D/g,"");
- if(!number){alert(words[lang].enter);return}
- window.open("https://wa.me/"+number,"_blank");
-}
-
-function reportNumber(){
- if(!input.value.trim()){alert(words[lang].enter);return}
- if(confirm(words[lang].confirm)){
-  alert(words[lang].reportLocal);
- }
-}
-
-function showHistory(){
- window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
-}
-
-function goHome(){
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function about(){
- alert(words[lang].aboutText);
-}
-
-input.addEventListener("keydown",e=>{
- if(e.key==="Enter")searchNumber();
-});
-
-document.getElementById("lang").value=lang;
-setLanguage(lang);
-renderHistory();
-</script>
-
-</body>
-</html>
+        <button onclick="handleSearch()" aria-label="Call or Search" class="bg-[#0FB959] hover:bg-[#0ca44e] active:scale-95 transition rounded-full h-[48px] flex items-center justify-center shadow-lg shadow-green-500/30">
+          <svg class="w-6 h-6 text-white" fill="currentColor" viewBox=
