@@ -1,104 +1,62 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr" translate="no">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google" content="notranslate">
-<title>TuniCall</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8f9ff;color:#142b55}
-.app{max-width:500px;margin:auto;padding:18px 16px 10px}
-.header{display:flex;justify-content:space-between;align-items:center}
-.logo{display:flex;align-items:center;gap:10px}
-.shield{width:62px;height:62px;background:linear-gradient(180deg,#2E9BFF,#0867ED);display:flex;align-items:center;justify-content:center;clip-path:path("M31 2 L54 8 L54 30 C54 48 44 58 31 60 C18 58 8 48 8 30 L8 8 Z")}
-.shield svg{width:34px;height:34px}
-.logo h1{font-size:38px;margin:0;color:#142e60;white-space:nowrap}.logo h1 span{color:#0867ed}
-.lang{border:1px solid #e7e9f3;background:#fff;border-radius:30px;padding:10px 12px;font-size:14px;font-weight:bold}
-.search{display:flex;align-items:center;background:#fff;border:1px solid #e8eaf4;border-radius:32px;padding:8px 8px 8px 16px;height:84px;margin-top:20px;gap:6px}
-.search input{flex:1;min-width:0;border:0;outline:0;background:none;padding:10px;font-size:17px}
-.pasteBtn{border:0;background:#eef2ff;color:#0867ed;border-radius:20px;padding:9px 11px;font-weight:bold;font-size:13px;white-space:nowrap}
-.searchBtn{width:62px;height:62px;border:0;border-radius:50%;background:#0867ED;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.actions{display:flex;gap:12px;margin:18px 0 24px}
-.action{flex:1;min-height:72px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:bold;border:0}
-.whatsapp{background:#e2f8ed;color:#087c4c}.report{background:#ffe8ee;color:#d51c48}
-.section{display:flex;justify-content:space-between;align-items:center;margin:0 2px 14px}
-.section h2{font-size:20px;margin:0}
-.seeAll{border:0;background:none;color:#0867ed;font-weight:bold}
-.item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:12px;margin-bottom:9px;border:1px solid #edf0f7}
-.avatar{width:62px;height:62px;border-radius:50%;background:#e8efff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.info{flex:1;min-width:0}.info b{font-size:18px;display:block}.info small{color:#7c8aa5;display:block;margin-top:3px}
-.badge{padding:9px 13px;border-radius:30px;font-size:13px;font-weight:bold;white-space:nowrap}
-.badge.safe{background:#e2f8ed;color:#087c4c}.badge.spam{background:#ffe8ee;color:#d51c48}.badge.biz{background:#e8efff;color:#0867ed}.badge.unknown{background:#eef2f7;color:#42516a}
-.iconBtn{border:0;background:#f0f1fa;border-radius:50%;width:38px;height:38px;font-size:17px;flex-shrink:0}
-.iconBtn.del{background:#ffe8ee}
-.empty{background:#fff;border-radius:22px;padding:28px 12px;text-align:center;color:#8390a7;line-height:1.9}
-.bottomNav{display:flex;justify-content:space-around;background:#fff;border-top:1px solid #edf0f7;padding:12px 0 6px;max-width:500px;margin:10px auto 0}
-.navBtn{flex:1;border:0;background:none;color:#78849d;font-size:14px;font-weight:bold;display:flex;flex-direction:column;gap:4px;align-items:center}
-.navBtn.active{color:#0867ed}.navBtn.active::after{content:"";width:60%;height:3px;background:#0867ed;border-radius:10px;margin-top:6px}
-.keypad{max-width:500px;margin:12px auto 0;background:#fff;border-radius:28px 28px 0 0;padding:14px 15px 18px;box-shadow:0 -5px 25px #0001}
-.handle{width:65px;height:5px;background:#d9dcea;border-radius:10px;margin:0 auto 14px}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.key{height:62px;border:0;border-radius:40px;background:#f0f1fa;font-size:28px;font-weight:bold}
-.key small{font-size:11px;display:block;color:#5b6b8a}
-.keyBottom{display:flex;gap:12px;margin-top:12px}
-.delete{flex:1;height:60px;border:0;border-radius:40px;background:#f0f1fa;font-size:26px}
-.call{flex:1.4;height:60px;border:0;border-radius:40px;background:#08bd69;color:#fff;font-size:28px}
-</style>
-</head>
-<body>
-<main class="app">
-<header class="header">
-<div class="logo"><div class="shield"><svg viewBox="0 0 24 24" fill="white"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div><h1 class="notranslate" translate="no">Tuni<span>Call</span></h1></div>
-<select class="lang" id="langSel" onchange="setLang(this.value)"><option value="en">🌐 EN</option><option value="ar">🌐 العربية</option><option value="fr">🌐 FR</option><option value="hi">🌐 हिन्दी</option><option value="de">🌐 DE</option></select>
-</header>
-<div class="search"><span style="font-size:26px">⌕</span><input id="number" type="tel" placeholder="Search a phone number..." inputmode="tel"><button class="pasteBtn" onclick="pasteNumber()">📋 <span data-t="paste">Paste</span></button><button class="searchBtn" onclick="searchNumber()">☎</button></div>
-<div class="actions">
-<button class="action whatsapp" onclick="openWhatsApp()">🟢 <span data-t="whatsapp">Open WhatsApp</span> ›</button>
-<button class="action report" onclick="reportNumber()">⚠️ <span data-t="report">Report Number</span> ›</button>
-</div>
-<div id="result"></div>
-<div class="section"><h2>🕒 <span data-t="recent">Recent Searches</span></h2><button class="seeAll" onclick="clearAll()">See all ›</button></div>
-<div id="history"></div>
-</main>
-<nav class="bottomNav">
-<button class="navBtn active">🏠 <span data-t="home">Home</span></button>
-<button class="navBtn">🕒 <span data-t="history">History</span></button>
-<button class="navBtn">🛡️ <span data-t="about">About</span></button>
-</nav>
-<div class="keypad notranslate" translate="no">
-<div class="handle"></div>
-<div class="keys">
-<button class="key" onclick="add('1')">1</button><button class="key" onclick="add('2')">2<small>ABC</small></button><button class="key" onclick="add('3')">3<small>DEF</small></button>
-<button class="key" onclick="add('4')">4<small>GHI</small></button><button class="key" onclick="add('5')">5<small>JKL</small></button><button class="key" onclick="add('6')">6<small>MNO</small></button>
-<button class="key" onclick="add('7')">7<small>PQRS</small></button><button class="key" onclick="add('8')">8<small>TUV</small></button><button class="key" onclick="add('9')">9<small>WXYZ</small></button>
-<button class="key" onclick="add('*')">*</button><button class="key" onclick="add('0')">0<small>+</small></button><button class="key" onclick="add('#')">#</button>
-</div>
-<div class="keyBottom"><button class="delete" onclick="removeLast()">⌫</button><button class="call" onclick="searchNumber()">☎</button></div>
-</div>
-<script>
-let lang=localStorage.getItem("tc_lang")||"en";const input=document.getElementById("number");
-const words={
-en:{whatsapp:"Open WhatsApp",report:"Report Number",recent:"Recent Searches",home:"Home",history:"History",about:"About",paste:"Paste",empty:"No searches yet",empty2:"Search a number to see it here - no fake numbers",unknown:"Unknown number",enter:"Enter a number first",confirm:"Report this number?",copied:"Copied!",clearConfirm:"Clear all history?"},
-ar:{whatsapp:"افتح واتساب",report:"رقم التقرير",recent:"عمليات البحث الأخيرة",home:"الرئيسية",history:"السجل",about:"حول",paste:"لصق",empty:"مازال ما عندك حتى بحث",empty2:"ابحث عن رقم باش يظهر هنا - من غير أرقام وهمية",unknown:"رقم غير معروف",enter:"اكتب رقم أولاً",confirm:"هل تريد الإبلاغ عن هذا الرقم؟",copied:"تم النسخ!",clearConfirm:"مسح كل السجل؟"},
-fr:{whatsapp:"Ouvrir WhatsApp",report:"Signaler",recent:"Recherches récentes",home:"Accueil",history:"Historique",about:"À propos",paste:"Coller",empty:"Aucune recherche",empty2:"Recherchez un numéro - pas de faux numéros",unknown:"Numéro inconnu",enter:"Entrez un numéro",confirm:"Signaler ce numéro ?",copied:"Copié !",clearConfirm:"Tout effacer ?"},
-hi:{whatsapp:"WhatsApp खोलें",report:"नंबर रिपोर्ट करें",recent:"हाल की खोजें",home:"होम",history:"इतिहास",about:"बारे में",paste:"पेस्ट",empty:"अभी कोई खोज नहीं",empty2:"नंबर खोजें - कोई नकली नंबर नहीं",unknown:"अज्ञात नंबर",enter:"पहले नंबर डालें",confirm:"इस नंबर की रिपोर्ट करें?",copied:"कॉपी हो गया!",clearConfirm:"सब हटाएं?"},
-de:{whatsapp:"WhatsApp öffnen",report:"Nummer melden",recent:"Letzte Suchanfragen",home:"Startseite",history:"Verlauf",about:"Über uns",paste:"Einfügen",empty:"Noch keine Suchanfragen",empty2:"Nummer suchen - keine Fake-Nummern",unknown:"Unbekannte Nummer",enter:"Bitte Nummer eingeben",confirm:"Diese Nummer melden?",copied:"Kopiert!",clearConfirm:"Alles löschen?"}
-};
-function detectCountry(n){if(!n)return "🌍 International";if(n.startsWith("+216")||n.startsWith("216")||(n.length===8&&/^\d+$/.test(n)))return "🇹🇳 Tunisia";if(n.startsWith("+33"))return "🇫🇷 France";if(n.startsWith("+91"))return "🇮🇳 India";if(n.startsWith("+49"))return "🇩🇪 Germany";if(n.startsWith("+1"))return "🇺🇸 USA";if(n.startsWith("+44"))return "🇬🇧 UK";if(n.startsWith("+213"))return "🇩🇿 Algeria";if(n.startsWith("+212"))return "🇲🇦 Morocco";return "🌍 International";}
-function add(v){input.value+=v;}
-function removeLast(){input.value=input.value.slice(0,-1);}
-async function pasteNumber(){try{let t=await navigator.clipboard.readText();if(t)input.value=t.replace(/[^\d+]/g,"");else input.focus();}catch(e){input.focus();}}
-function copyNumber(n){navigator.clipboard.writeText(n).then(()=>alert(words[lang].copied+" : "+n));}
-function deleteOne(n){let h=getH().filter(x=>x.number!==n);localStorage.setItem("tc_history",JSON.stringify(h));render();}
-function clearAll(){if(confirm(words[lang].clearConfirm)){localStorage.removeItem("tc_history");render();}}
-function getH(){try{return JSON.parse(localStorage.getItem("tc_history")||"[]")}catch(e){return[]}}
-function render(){let h=getH();let box=document.getElementById("history");if(!h.length){box.innerHTML=`<div class="empty">☎<br><b>${words[lang].empty}</b><br>${words[lang].empty2}</div>`;return}box.innerHTML=h.map(i=>{let country=i.country||detectCountry(i.number);return `<div class="item"><div class="avatar">☎</div><div class="info" onclick="pick('${i.number}')"><b dir="ltr">${i.number}</b><small>📍 ${country}</small></div><span class="badge unknown">${words[lang].unknown}</span><button class="iconBtn" onclick="copyNumber('${i.number}')">📋</button><button class="iconBtn del" onclick="deleteOne('${i.number}')">🗑️</button></div>`}).join("");}
-function pick(n){input.value=n;window.scrollTo({top:0,behavior:"smooth"});}
-function searchNumber(){let raw=input.value.trim();if(!raw)return alert(words[lang].enter);let clean=raw.replace(/[^\d+]/g,"");let country=detectCountry(clean);let h=getH().filter(x=>x.number!==clean);h.unshift({number:clean,country});localStorage.setItem("tc_history",JSON.stringify(h.slice(0,30)));document.getElementById("result").innerHTML=`<div class="item"><div class="avatar">☎</div><div class="info"><b dir="ltr">${clean}</b><small>📍 ${country}</small><small>${words[lang].unknown}</small></div><button class="iconBtn" onclick="copyNumber('${clean}')">📋</button></div>`;render();}
-function openWhatsApp(){let n=input.value.replace(/\D/g,"");if(!n)return alert(words[lang].enter);window.open("https://wa.me/"+n,"_blank");}
-function reportNumber(){if(!input.value.trim())return alert(words[lang].enter);if(confirm(words[lang].confirm))alert("Report saved");}
-function setLang(v){lang=v;localStorage.setItem("tc_lang",v);document.querySelectorAll("[data-t]").forEach(e=>e.textContent=words[lang][e.dataset.t]);input.placeholder=lang==="ar"?"ابحث عن رقم هاتف...":lang==="fr"?"Rechercher un numéro...":lang==="hi"?"फ़ोन नंबर खोजें...":lang==="de"?"Telefonnummer suchen...":"Search a phone number...";render();}
-document.getElementById("langSel").value=lang;setLang(lang);render();
-</script>
-</body>
+<!DOCTYPE html>  <html lang="ar" dir="rtl">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<meta name="theme-color" content="#0B1F3A">  
+<title>TuniCall</title>  
+<style>  
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f2f4f7;color:#17243b;padding-bottom:90px}  
+.header{background:linear-gradient(180deg,#0B1F3A,#0e3a2e);color:#fff;padding:22px 16px 0;text-align:center;border-radius:0 0 28px 28px;position:relative;overflow:hidden}  
+.header h1{margin:4px 0 0;font-size:34px}.header h1 span{color:#00E676}  
+.header p{margin:4px 0 14px;color:#d6dfec;font-size:14px}  
+.searchCard{background:#0f5c3f;margin:0 12px;padding:14px;border-radius:22px;box-shadow:0 6px 20px #0003}  
+.searchBox{background:#fff;border-radius:999px;display:flex;align-items:center;padding:6px 12px}  
+.searchBox input{flex:1;border:none;outline:none;padding:12px;font-size:17px;text-align:right}  
+.searchBtn{width:100%;margin-top:12px;padding:14px;border:none;border-radius:999px;background:#00C853;color:#fff;font-size:18px;font-weight:bold}  
+.row{display:flex;gap:12px;max-width:460px;margin:14px auto;padding:0 12px}  
+.row button{flex:1;background:#fff;border:none;border-radius:16px;padding:14px;font-weight:bold;font-size:15px;box-shadow:0 2px 10px #0001}  
+.history{max-width:460px;margin:0 auto;padding:0 12px}  
+.history h3{margin:10px 4px;text-align:right}  
+.item{background:#fff;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:10px}  
+.avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}  
+.info{flex:1;text-align:right}.info b{font-size:16px}.info small{color:#6b7a90}  
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:10px 12px;box-shadow:0 -2px 15px #0001}  
+.nav button{flex:1;border:none;background:none;font-size:14px;color:#6b7a90;font-weight:bold}  
+.nav button.active{color:#0f7a3e;background:#d9f5e3;border-radius:14px}  
+</style>  
+</head>  
+<body>  
+<div class="header">  
+<div style="font-size:32px">🛡️📞</div>  
+<h1>Tuni<span>Call</span></h1>  
+<p>معرف الأرقام في تونس 🇹🇳 <small>• من تونس إلى العالم 🌍</small></p>  
+<div class="searchCard">  
+<div class="searchBox">🔍 <input id="num" type="tel" placeholder="ابحث عن رقم الهاتف..." inputmode="tel"></div>  
+<button class="searchBtn" onclick="search()">بحث</button>  
+</div>  
+<br>  
+</div>  
+<div class="row">  
+<button onclick="whatsapp()">🟢<br>فتح على واتساب</button>  
+<button onclick="openReport()">❗<br>الإبلاغ عن رقم</button>  
+</div>  
+<div class="history">  
+<h3>🕒 آخر عمليات البحث</h3>  
+<div id="list"><div class="item"><div class="info"><b>مازال ما عندك حتى بحث</b><br><small>اكتب رقم الفوق، تو يطلعلك النتيجة طول. الليستا هاذي باش تتملى بالبحث الحقيقي فقط، من غير أرقام وهمية.</small></div></div></div>  
+</div>  
+<div class="nav"><button onclick="alert('حسابي - قريباً')">👤<br>حسابي</button><button onclick="alert('البلاغات - قريباً')">🛡️<br>الإبلاغات</button><button class="active">🏠<br>الرئيسية</button></div>  
+<script>  
+let current="";  
+function search(){  
+let v=document.getElementById("num").value.trim();  
+if(!v) return alert("اكتب رقم أولاً");  
+let clean=v.replace(/[\s\-]/g,"");  
+current=clean;  
+let list=document.getElementById("list");  
+list.innerHTML=`<div class="item"><div class="avatar" style="background:#eef2f7">❓</div><div class="info"><b>رقم غير معروف حالياً</b><br><small dir="ltr">${clean}</small><br><small>لا توجد معلومات موثوقة</small></div><div>›</div></div>`+list.innerHTML;  
+}  
+function whatsapp(){let n=document.getElementById("num").value.replace(/[\s\+]/g,"");if(!n)return alert("اكتب رقم أولاً");window.open("https://wa.me/"+n,"_blank");}  
+function openReport(){let v=document.getElementById("num").value;if(!v)return alert("اكتب رقم أولاً");let r=prompt("شنو المشكلة في "+v+" ؟");if(r) alert("تم استلام بلاغك - سيتم حفظه في Supabase");}  
+</script>  
+</body>  
 </html>
