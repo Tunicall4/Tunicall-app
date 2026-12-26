@@ -6,35 +6,44 @@
 <title>TuniCall - Caller ID</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<style>body{background:#E2E8F0;font-family:'Inter','Cairo',sans-serif;-webkit-tap-highlight-color:transparent}.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}.dial-btn:active{transform:scale(.95);background:#E2E8F0}.app-shell{background:#F8FAFC;box-shadow:0 25px 50px -12px rgba(15,23,42,.25)}</style>
+<style>body{background:#E2E8F0;font-family:'Inter','Cairo',sans-serif;-webkit-tap-highlight-color:transparent}.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}.dial-btn:active{transform:scale(.95);background:#E2E8F0}.app-shell{background:#FFFFFF;box-shadow:0 25px 50px -12px rgba(15,23,42,.25)}</style>
 </head>
 <body class="min-h-screen flex items-center justify-center sm:py-4">
-<div class="app-shell w-full max-w-[430px] h-[100dvh] sm:h-[880px] sm:rounded-[40px] flex flex-col overflow-hidden relative bg-[#F8FAFC]">
+<div class="app-shell w-full max-w-[430px] h-[100dvh] sm:h-[880px] sm:rounded-[40px] flex flex-col overflow-hidden relative bg-white">
 <div id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar pb-2">
-<header class="px-5 pt-6 pb-4 flex items-center justify-between relative">
-<div class="flex items-center gap-3">
-<div class="w-11 h-12 flex items-center justify-center"><svg viewBox="0 0 44 48" fill="none" class="w-full h-full drop-shadow-md"><defs><linearGradient id="shieldGrad" x1="0" y1="0" x2="44" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#007BFF"/><stop offset="1" stop-color="#0044E3"/></linearGradient></defs><path d="M22 1L4 8.5V22.5C4 34.1 11.68 44.52 22 47C32.32 44.52 40 34.1 40 22.5V8.5L22 1Z" fill="url(#shieldGrad)"/><path d="M28.6 27.6C27.5 26.6 26.2 26.6 25.2 27.6L24.1 28.7C23.9 28.9 23.6 28.9 23.3 28.8C22.4 28.3 21.5 27.7 20.7 26.9C19.9 26.1 19.3 25.2 18.8 24.3C18.7 24 18.7 23.7 18.9 23.5L20 22.4C21 21.4 21 20.1 20 19L18.2 17.2C17.2 16.2 15.9 16.2 14.9 17.2L13.7 18.4C12.8 19.3 12.5 20.7 12.9 21.9C13.8 24.8 15.6 27.6 18.1 30.1C20.6 32.6 23.4 34.4 26.3 35.3C27.5 35.7 28.9 35.4 29.8 34.5L31 33.3C32 32.3 32 31 31 30L28.6 27.6Z" fill="white"/></svg></div>
-<h1 class="text-[28px] font-extrabold tracking-tight leading-none select-none notranslate" translate="no"><span class="text-[#0F172A]">Tuni</span><span class="text-[#0056FF]">Call</span></h1>
+
+<!-- ===== TOP NEW - كيما التصويرة الأولى بالضبط ===== -->
+<header class="px-5 pt-6 pb-4 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-[52px] h-[56px] flex items-center justify-center shrink-0">
+<svg viewBox="0 0 44 48" fill="none" class="w-full h-full"><defs><linearGradient id="shieldGrad" x1="0" y1="0" x2="44" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#2E9BFF"/><stop offset="1" stop-color="#0867ED"/></linearGradient></defs><path d="M22 1L4 8.5V22.5C4 34.1 11.68 44.52 22 47C32.32 44.52 40 34.1 40 22.5V8.5L22 1Z" fill="url(#shieldGrad)"/><path d="M17.5 20.5C17.5 20.5 19 21.5 20 23C21 24.5 22 25.5 23.5 26.5C25 27.5 26.5 28 27.5 27C28.5 26 29 25 29.5 24C30 23 29 21.5 27.5 21C26 20.5 25 20 24 19C23 18 21.5 17.5 20 18.5C18.5 19.5 17.5 20.5 17.5 20.5Z" fill="white" transform="rotate(-15 23 23)"/><path d="M15 18C15 18 17 14 21 14C25 14 28 17 28 21C28 25 25 28 21 28C17 28 15 25 15 22" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+</div>
+<h1 class="text-[32px] font-extrabold tracking-tight leading-none select-none notranslate" translate="no"><span class="text-[#142E60]">Tuni</span><span class="text-[#0867ED]">Call</span></h1>
 </div>
 <div class="relative">
-<button id="lang-btn" onclick="toggleLangMenu()" class="flex items-center gap-1.5 bg-white border border-slate-200/80 shadow rounded-full px-3.5 py-2 text-xs font-semibold text-slate-700 active:scale-95">🌐 <span id="lang-label">EN</span> <span>⌄</span></button>
+<button id="lang-btn" onclick="toggleLangMenu()" class="flex items-center gap-1.5 bg-white border border-slate-200 shadow-sm rounded-full px-3.5 py-2 text-sm font-semibold text-slate-700 active:scale-95">🌐 <span id="lang-label">EN</span> <span class="text-slate-400 text-xs">⌄</span></button>
 <div id="lang-menu" class="hidden absolute right-0 top-11 w-40 bg-white rounded-2xl shadow-2xl border p-2 z-50">
-<button onclick="setLang('en')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🇺🇸 English</button>
-<button onclick="setLang('ar')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🇹🇳 العربية</button>
-<button onclick="setLang('fr')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🇫🇷 Français</button>
-<button onclick="setLang('hi')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🇮🇳 हिन्दी</button>
-<button onclick="setLang('de')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🇩🇪 Deutsch</button>
+<button onclick="setLang('en')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🌐 English</button>
+<button onclick="setLang('ar')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🌐 العربية</button>
+<button onclick="setLang('fr')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🌐 Français</button>
+<button onclick="setLang('hi')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🌐 हिन्दी</button>
+<button onclick="setLang('de')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-sm">🌐 Deutsch</button>
 </div>
 </div>
 </header>
+
+<!-- Search - نضيف، من غير Paste، كيما التصويرة الأولى -->
 <div class="px-5">
-<div class="flex items-center bg-white border border-slate-100 rounded-full pl-4 pr-1.5 py-1.5 shadow-sm">
-<span class="text-xl">🔍</span>
-<input id="number" type="tel" placeholder="Search a phone number..." class="flex-1 min-w-0 outline-none px-2 text-[15px]" inputmode="tel" />
-<button onclick="pasteNumber()" class="bg-blue-50 text-blue-600 rounded-full px-3 py-2 text-xs font-bold">📋 <span data-t="paste">Paste</span></button>
-<button onclick="searchNumber()" class="w-12 h-12 rounded-full bg-[#0056FF] text-white flex items-center justify-center shrink-0 text-xl">☎</button>
+<div class="flex items-center bg-white border border-slate-100 rounded-full pl-4 pr-1.5 py-1.5 shadow-[0_2px_12px_rgba(0,0,0,0.05)]">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#142E60" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+<input id="number" type="tel" placeholder="Search a phone number..." class="flex-1 min-w-0 outline-none px-2.5 text-[16px] text-slate-800 placeholder:text-slate-400" inputmode="tel" />
+<button onclick="searchNumber()" class="w-[56px] h-[56px] rounded-full bg-[#0867ED] text-white flex items-center justify-center shrink-0 shadow-md">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+</button>
 </div>
 </div>
+<!-- ===== نهاية الفوق الجديد ===== -->
+
 <div class="px-5 mt-4 flex gap-3">
 <button onclick="openWhatsApp()" class="flex-1 bg-[#E6F7ED] text-[#0F8A43] rounded-2xl py-4 text-sm font-bold flex items-center justify-center gap-2">🟢 <span data-t="whatsapp">Open WhatsApp</span> ›</button>
 <button onclick="reportNumber()" class="flex-1 bg-[#FEECEF] text-[#D92D20] rounded-2xl py-4 text-sm font-bold flex items-center justify-center gap-2">⚠️ <span data-t="report">Report Number</span> ›</button>
@@ -87,11 +96,11 @@
 let lang = localStorage.getItem("tc_lang") || "en";
 const input = document.getElementById("number");
 const words = {
-en:{whatsapp:"Open WhatsApp",report:"Report Number",recent:"Recent Searches",home:"Home",history:"History",about:"About",paste:"Paste",hide:"Hide keypad",seeAll:"See all",international:"International",empty:"No searches yet",empty2:"Search a number to see it here - no fake numbers",unknown:"Unknown number",enter:"Enter a number first",confirm:"Report this number?",copied:"Copied!",forAll:"🌍 For all countries - Tunisia • France • India • Germany • USA • UK"},
-ar:{whatsapp:"افتح واتساب",report:"رقم التقرير",recent:"عمليات البحث الأخيرة",home:"الرئيسية",history:"السجل",about:"حول",paste:"لصق",hide:"اخفي لوحة المفاتيح",seeAll:"عرض الكل",international:"دولي",empty:"مازال ما عندك حتى بحث",empty2:"ابحث عن رقم باش يظهر هنا - من غير أرقام وهمية",unknown:"رقم غير معروف",enter:"اكتب رقم أولاً",confirm:"هل تريد الإبلاغ عن هذا الرقم؟",copied:"تم النسخ!",forAll:"🌍 لكل الدول - تونس • فرنسا • الهند • ألمانيا • أمريكا • بريطانيا"},
-fr:{whatsapp:"Ouvrir WhatsApp",report:"Signaler",recent:"Recherches récentes",home:"Accueil",history:"Historique",about:"À propos",paste:"Coller",hide:"Masquer le clavier",seeAll:"Voir tout",international:"International",empty:"Aucune recherche",empty2:"Recherchez un numéro - pas de faux numéros",unknown:"Numéro inconnu",enter:"Entrez un numéro",confirm:"Signaler ce numéro ?",copied:"Copié !",forAll:"🌍 Pour tous les pays - Tunisie • France • Inde • Allemagne • USA • UK"},
-hi:{whatsapp:"WhatsApp खोलें",report:"नंबर रिपोर्ट करें",recent:"हाल की खोजें",home:"होम",history:"इतिहास",about:"बारे में",paste:"पेस्ट",hide:"कीपैड छिपाएं",seeAll:"सभी देखें",international:"अंतर्राष्ट्रीय",empty:"अभी कोई खोज नहीं",empty2:"नंबर खोजें - कोई नकली नंबर नहीं",unknown:"अज्ञात नंबर",enter:"पहले नंबर डालें",confirm:"इस नंबर की रिपोर्ट करें?",copied:"कॉपी हो गया!",forAll:"🌍 सभी देशों के लिए - ट्यूनीशिया • फ्रांस • भारत • जर्मनी • USA • UK"},
-de:{whatsapp:"WhatsApp öffnen",report:"Nummer melden",recent:"Letzte Suchanfragen",home:"Startseite",history:"Verlauf",about:"Über uns",paste:"Einfügen",hide:"Tastatur ausblenden",seeAll:"Alle ansehen",international:"International",empty:"Noch keine Suchanfragen",empty2:"Nummer suchen - keine Fake-Nummern",unknown:"Unbekannte Nummer",enter:"Bitte Nummer eingeben",confirm:"Diese Nummer melden?",copied:"Kopiert!",forAll:"🌍 Für alle Länder - Tunesien • Frankreich • Indien • Deutschland • USA • UK"}
+en:{whatsapp:"Open WhatsApp",report:"Report Number",recent:"Recent Searches",home:"Home",history:"History",about:"About",hide:"Hide keypad",seeAll:"See all",international:"International",empty:"No searches yet",empty2:"Search a number to see it here - no fake numbers",unknown:"Unknown number",enter:"Enter a number first",confirm:"Report this number?",copied:"Copied!",forAll:"🌍 For all countries - Tunisia • France • India • Germany • USA • UK"},
+ar:{whatsapp:"افتح واتساب",report:"رقم التقرير",recent:"عمليات البحث الأخيرة",home:"الرئيسية",history:"السجل",about:"حول",hide:"اخفي لوحة المفاتيح",seeAll:"عرض الكل",international:"دولي",empty:"مازال ما عندك حتى بحث",empty2:"ابحث عن رقم باش يظهر هنا - من غير أرقام وهمية",unknown:"رقم غير معروف",enter:"اكتب رقم أولاً",confirm:"هل تريد الإبلاغ عن هذا الرقم؟",copied:"تم النسخ!",forAll:"🌍 لكل الدول - تونس • فرنسا • الهند • ألمانيا • أمريكا • بريطانيا"},
+fr:{whatsapp:"Ouvrir WhatsApp",report:"Signaler",recent:"Recherches récentes",home:"Accueil",history:"Historique",about:"À propos",hide:"Masquer le clavier",seeAll:"Voir tout",international:"International",empty:"Aucune recherche",empty2:"Recherchez un numéro - pas de faux numéros",unknown:"Numéro inconnu",enter:"Entrez un numéro",confirm:"Signaler ce numéro ?",copied:"Copié !",forAll:"🌍 Pour tous les pays - Tunisie • France • Inde • Allemagne • USA • UK"},
+hi:{whatsapp:"WhatsApp खोलें",report:"नंबर रिपोर्ट करें",recent:"हाल की खोजें",home:"होम",history:"इतिहास",about:"बारे में",hide:"कीपैड छिपाएं",seeAll:"सभी देखें",international:"अंतर्राष्ट्रीय",empty:"अभी कोई खोज नहीं",empty2:"नंबर खोजें - कोई नकली नंबर नहीं",unknown:"अज्ञात नंबर",enter:"पहले नंबर डालें",confirm:"इस नंबर की रिपोर्ट करें?",copied:"कॉपी हो गया!",forAll:"🌍 सभी देशों के लिए - ट्यूनीशिया • फ्रांस • भारत • जर्मनी • USA • UK"},
+de:{whatsapp:"WhatsApp öffnen",report:"Nummer melden",recent:"Letzte Suchanfragen",home:"Startseite",history:"Verlauf",about:"Über uns",hide:"Tastatur ausblenden",seeAll:"Alle ansehen",international:"International",empty:"Noch keine Suchanfragen",empty2:"Nummer suchen - keine Fake-Nummern",unknown:"Unbekannte Nummer",enter:"Bitte Nummer eingeben",confirm:"Diese Nummer melden?",copied:"Kopiert!",forAll:"🌍 Für alle Länder - Tunesien • Frankreich • Indien • Deutschland • USA • UK"}
 };
 const labels = {en:"EN",ar:"العربية",fr:"FR",hi:"हिन्दी",de:"DE"};
 function toggleLangMenu(){document.getElementById("lang-menu").classList.toggle("hidden");}
