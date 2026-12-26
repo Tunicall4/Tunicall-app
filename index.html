@@ -5,22 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>TuniCall - Caller ID</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>body{background:#E2E8F0;font-family:'Inter','Cairo',sans-serif;-webkit-tap-highlight-color:transparent}.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}.dial-btn:active{transform:scale(.95);background:#E2E8F0}.app-shell{background:#F8FAFC;box-shadow:0 25px 50px -12px rgba(15,23,42,.25)}</style>
 </head>
 <body class="min-h-screen flex items-center justify-center sm:py-4">
 <div class="app-shell w-full max-w-[430px] h-screen sm:h-[880px] sm:rounded-[40px] flex flex-col overflow-hidden relative bg-[#F8FAFC]">
-
 <div id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar pb-2">
 <header class="px-5 pt-6 pb-4 flex items-center justify-between relative">
 <div class="flex items-center gap-3">
-<div class="w-11 h-12 flex items-center justify-center relative">
-<svg viewBox="0 0 44 48" fill="none" class="w-full h-full drop-shadow-md"><defs><linearGradient id="shieldGrad" x1="0" y1="0" x2="44" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#007BFF"/><stop offset="1" stop-color="#0044E3"/></linearGradient></defs><path d="M22 1L4 8.5V22.5C4 34.1 11.68 44.52 22 47C32.32 44.52 40 34.1 40 22.5V8.5L22 1Z" fill="url(#shieldGrad)"/><path d="M28.6 27.6C27.5 26.6 26.2 26.6 25.2 27.6L24.1 28.7C23.9 28.9 23.6 28.9 23.3 28.8C22.4 28.3 21.5 27.7 20.7 26.9C19.9 26.1 19.3 25.2 18.8 24.3C18.7 24 18.7 23.7 18.9 23.5L20 22.4C21 21.4 21 20.1 20 19L18.2 17.2C17.2 16.2 15.9 16.2 14.9 17.2L13.7 18.4C12.8 19.3 12.5 20.7 12.9 21.9C13.8 24.8 15.6 27.6 18.1 30.1C20.6 32.6 23.4 34.4 26.3 35.3C27.5 35.7 28.9 35.4 29.8 34.5L31 33.3C32 32.3 32 31 31 30L28.6 27.6Z" fill="white"/></svg>
-</div>
+<div class="w-11 h-12 flex items-center justify-center"><svg viewBox="0 0 44 48" fill="none" class="w-full h-full drop-shadow-md"><defs><linearGradient id="shieldGrad" x1="0" y1="0" x2="44" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#007BFF"/><stop offset="1" stop-color="#0044E3"/></linearGradient></defs><path d="M22 1L4 8.5V22.5C4 34.1 11.68 44.52 22 47C32.32 44.52 40 34.1 40 22.5V8.5L22 1Z" fill="url(#shieldGrad)"/><path d="M28.6 27.6C27.5 26.6 26.2 26.6 25.2 27.6L24.1 28.7C23.9 28.9 23.6 28.9 23.3 28.8C22.4 28.3 21.5 27.7 20.7 26.9C19.9 26.1 19.3 25.2 18.8 24.3C18.7 24 18.7 23.7 18.9 23.5L20 22.4C21 21.4 21 20.1 20 19L18.2 17.2C17.2 16.2 15.9 16.2 14.9 17.2L13.7 18.4C12.8 19.3 12.5 20.7 12.9 21.9C13.8 24.8 15.6 27.6 18.1 30.1C20.6 32.6 23.4 34.4 26.3 35.3C27.5 35.7 28.9 35.4 29.8 34.5L31 33.3C32 32.3 32 31 31 30L28.6 27.6Z" fill="white"/></svg></div>
 <h1 class="text-[28px] font-extrabold tracking-tight leading-none select-none notranslate" translate="no"><span class="text-[#0F172A]">Tuni</span><span class="text-[#0056FF]">Call</span></h1>
 </div>
-
 <div class="relative">
 <button id="lang-btn" onclick="toggleLangMenu()" class="flex items-center gap-1.5 bg-white border border-slate-200/80 shadow rounded-full px-3.5 py-2 text-xs font-semibold text-slate-700 active:scale-95">🌐 <span id="lang-label">EN</span> <span>⌄</span></button>
 <div id="lang-menu" class="hidden absolute right-0 top-11 w-40 bg-white rounded-2xl shadow-2xl border p-2 z-50">
@@ -32,7 +27,6 @@
 </div>
 </div>
 </header>
-
 <div class="px-5">
 <div class="flex items-center bg-white border border-slate-100 rounded-full pl-4 pr-1.5 py-1.5 shadow-sm">
 <span class="text-xl">🔍</span>
@@ -41,43 +35,31 @@
 <button onclick="searchNumber()" class="w-12 h-12 rounded-full bg-[#0056FF] text-white flex items-center justify-center shrink-0 text-xl">☎</button>
 </div>
 </div>
-
 <div class="px-5 mt-4 flex gap-3">
 <button onclick="openWhatsApp()" class="flex-1 bg-[#E6F7ED] text-[#0F8A43] rounded-2xl py-4 text-sm font-bold flex items-center justify-center gap-2">🟢 <span data-t="whatsapp">Open WhatsApp</span> ›</button>
 <button onclick="reportNumber()" class="flex-1 bg-[#FEECEF] text-[#D92D20] rounded-2xl py-4 text-sm font-bold flex items-center justify-center gap-2">⚠️ <span data-t="report">Report Number</span> ›</button>
 </div>
-
 <div id="result" class="px-5 mt-4"></div>
-
 <div class="px-5 mt-5 flex items-center justify-between">
 <h2 class="font-bold text-lg">🕒 <span data-t="recent">Recent Searches</span></h2>
-<button onclick="clearAll()" class="text-[#0056FF] text-sm font-semibold">See all ›</button>
+<button onclick="clearAll()" class="text-[#0056FF] text-sm font-semibold"><span data-t="seeAll">See all</span> ›</button>
 </div>
 <div id="history" class="px-5 mt-3 space-y-2 pb-2"></div>
-
 <div class="px-5 pb-4 text-center text-xs text-slate-400" data-t="forAll">🌍 For all countries - Tunisia • France • India • Germany • USA • UK</div>
 </div>
-
-<!-- Truecaller style floating bar - keypad button -->
-<div class="absolute bottom-[76px] left-0 right-0 flex justify-center z-30 pointer-events-none">
+<div class="absolute bottom-[86px] left-0 right-0 flex justify-center z-30 pointer-events-none">
 <div class="pointer-events-auto flex items-center gap-2 bg-white rounded-full px-2.5 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.15)]">
 <button onclick="goHome()" class="w-[52px] h-[52px] rounded-full bg-slate-100 text-xl">🕒</button>
 <button class="w-[52px] h-[52px] rounded-full bg-slate-100 text-xl">👤</button>
 <button class="w-[52px] h-[52px] rounded-full bg-slate-100 text-xl">♡</button>
-<button onclick="toggleKeypad()" class="w-[58px] h-[58px] rounded-[18px] bg-[#0056FF] text-white flex items-center justify-center">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="white"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
-</button>
+<button onclick="toggleKeypad()" class="w-[58px] h-[58px] rounded-[18px] bg-[#0056FF] text-white flex items-center justify-center"><svg width="26" height="26" viewBox="0 0 24 24" fill="white"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></button>
 </div>
 </div>
-
-<!-- Bottom Nav -->
 <nav class="h-[76px] bg-white border-t flex justify-around items-center shrink-0 relative z-20">
 <button class="flex flex-col items-center gap-1 text-[#0056FF] font-bold text-sm">🏠 <span data-t="home">Home</span><span class="w-12 h-1 bg-[#0056FF] rounded-full"></span></button>
 <button class="flex flex-col items-center gap-1 text-slate-500 font-semibold text-sm">🕒 <span data-t="history">History</span></button>
 <button class="flex flex-col items-center gap-1 text-slate-500 font-semibold text-sm">🛡️ <span data-t="about">About</span></button>
 </nav>
-
-<!-- Keypad - HIDDEN on entry, like Truecaller -->
 <div id="keypad" class="hidden absolute bottom-0 left-0 right-0 bg-white rounded-t-[28px] p-4 pb-5 shadow-[0_-8px_30px_rgba(0,0,0,0.1)] z-40">
 <div class="w-16 h-1.5 bg-slate-200 rounded-full mx-auto mb-3"></div>
 <button onclick="toggleKeypad()" class="w-full bg-slate-100 rounded-full py-2.5 font-bold text-sm mb-3">🔽 <span data-t="hide">Hide keypad</span></button>
@@ -100,22 +82,21 @@
 <button onclick="searchNumber()" class="flex-[1.4] h-[60px] rounded-full bg-green-500 text-white text-2xl">☎</button>
 </div>
 </div>
-
 </div>
 <script>
 let lang = localStorage.getItem("tc_lang") || "en";
 const input = document.getElementById("number");
 const words = {
-en:{whatsapp:"Open WhatsApp",report:"Report Number",recent:"Recent Searches",home:"Home",history:"History",about:"About",paste:"Paste",hide:"Hide keypad",empty:"No searches yet",empty2:"Search a number to see it here - no fake numbers",unknown:"Unknown number",enter:"Enter a number first",confirm:"Report this number?",copied:"Copied!",forAll:"🌍 For all countries - Tunisia • France • India • Germany • USA • UK"},
-ar:{whatsapp:"افتح واتساب",report:"رقم التقرير",recent:"عمليات البحث الأخيرة",home:"الرئيسية",history:"السجل",about:"حول",paste:"لصق",hide:"اخفي لوحة المفاتيح",empty:"مازال ما عندك حتى بحث",empty2:"ابحث عن رقم باش يظهر هنا - من غير أرقام وهمية",unknown:"رقم غير معروف",enter:"اكتب رقم أولاً",confirm:"هل تريد الإبلاغ عن هذا الرقم؟",copied:"تم النسخ!",forAll:"🌍 لكل الدول - تونس • فرنسا • الهند • ألمانيا • أمريكا • بريطانيا"},
-fr:{whatsapp:"Ouvrir WhatsApp",report:"Signaler",recent:"Recherches récentes",home:"Accueil",history:"Historique",about:"À propos",paste:"Coller",hide:"Masquer le clavier",empty:"Aucune recherche",empty2:"Recherchez un numéro - pas de faux numéros",unknown:"Numéro inconnu",enter:"Entrez un numéro",confirm:"Signaler ce numéro ?",copied:"Copié !",forAll:"🌍 Pour tous les pays - Tunisie • France • Inde • Allemagne • USA • UK"},
-hi:{whatsapp:"WhatsApp खोलें",report:"नंबर रिपोर्ट करें",recent:"हाल की खोजें",home:"होम",history:"इतिहास",about:"बारे में",paste:"पेस्ट",hide:"कीपैड छिपाएं",empty:"अभी कोई खोज नहीं",empty2:"नंबर खोजें - कोई नकली नंबर नहीं",unknown:"अज्ञात नंबर",enter:"पहले नंबर डालें",confirm:"इस नंबर की रिपोर्ट करें?",copied:"कॉपी हो गया!",forAll:"🌍 सभी देशों के लिए - ट्यूनीशिया • फ्रांस • भारत • जर्मनी • USA • UK"},
-de:{whatsapp:"WhatsApp öffnen",report:"Nummer melden",recent:"Letzte Suchanfragen",home:"Startseite",history:"Verlauf",about:"Über uns",paste:"Einfügen",hide:"Tastatur ausblenden",empty:"Noch keine Suchanfragen",empty2:"Nummer suchen - keine Fake-Nummern",unknown:"Unbekannte Nummer",enter:"Bitte Nummer eingeben",confirm:"Diese Nummer melden?",copied:"Kopiert!",forAll:"🌍 Für alle Länder - Tunesien • Frankreich • Indien • Deutschland • USA • UK"}
+en:{whatsapp:"Open WhatsApp",report:"Report Number",recent:"Recent Searches",home:"Home",history:"History",about:"About",paste:"Paste",hide:"Hide keypad",seeAll:"See all",international:"International",empty:"No searches yet",empty2:"Search a number to see it here - no fake numbers",unknown:"Unknown number",enter:"Enter a number first",confirm:"Report this number?",copied:"Copied!",forAll:"🌍 For all countries - Tunisia • France • India • Germany • USA • UK"},
+ar:{whatsapp:"افتح واتساب",report:"رقم التقرير",recent:"عمليات البحث الأخيرة",home:"الرئيسية",history:"السجل",about:"حول",paste:"لصق",hide:"اخفي لوحة المفاتيح",seeAll:"عرض الكل",international:"دولي",empty:"مازال ما عندك حتى بحث",empty2:"ابحث عن رقم باش يظهر هنا - من غير أرقام وهمية",unknown:"رقم غير معروف",enter:"اكتب رقم أولاً",confirm:"هل تريد الإبلاغ عن هذا الرقم؟",copied:"تم النسخ!",forAll:"🌍 لكل الدول - تونس • فرنسا • الهند • ألمانيا • أمريكا • بريطانيا"},
+fr:{whatsapp:"Ouvrir WhatsApp",report:"Signaler",recent:"Recherches récentes",home:"Accueil",history:"Historique",about:"À propos",paste:"Coller",hide:"Masquer le clavier",seeAll:"Voir tout",international:"International",empty:"Aucune recherche",empty2:"Recherchez un numéro - pas de faux numéros",unknown:"Numéro inconnu",enter:"Entrez un numéro",confirm:"Signaler ce numéro ?",copied:"Copié !",forAll:"🌍 Pour tous les pays - Tunisie • France • Inde • Allemagne • USA • UK"},
+hi:{whatsapp:"WhatsApp खोलें",report:"नंबर रिपोर्ट करें",recent:"हाल की खोजें",home:"होम",history:"इतिहास",about:"बारे में",paste:"पेस्ट",hide:"कीपैड छिपाएं",seeAll:"सभी देखें",international:"अंतर्राष्ट्रीय",empty:"अभी कोई खोज नहीं",empty2:"नंबर खोजें - कोई नकली नंबर नहीं",unknown:"अज्ञात नंबर",enter:"पहले नंबर डालें",confirm:"इस नंबर की रिपोर्ट करें?",copied:"कॉपी हो गया!",forAll:"🌍 सभी देशों के लिए - ट्यूनीशिया • फ्रांस • भारत • जर्मनी • USA • UK"},
+de:{whatsapp:"WhatsApp öffnen",report:"Nummer melden",recent:"Letzte Suchanfragen",home:"Startseite",history:"Verlauf",about:"Über uns",paste:"Einfügen",hide:"Tastatur ausblenden",seeAll:"Alle ansehen",international:"International",empty:"Noch keine Suchanfragen",empty2:"Nummer suchen - keine Fake-Nummern",unknown:"Unbekannte Nummer",enter:"Bitte Nummer eingeben",confirm:"Diese Nummer melden?",copied:"Kopiert!",forAll:"🌍 Für alle Länder - Tunesien • Frankreich • Indien • Deutschland • USA • UK"}
 };
 const labels = {en:"EN",ar:"العربية",fr:"FR",hi:"हिन्दी",de:"DE"};
 function toggleLangMenu(){document.getElementById("lang-menu").classList.toggle("hidden");}
 document.addEventListener("click",function(e){let m=document.getElementById("lang-menu");let b=document.getElementById("lang-btn");if(m && !m.classList.contains("hidden") && !m.contains(e.target) && !b.contains(e.target)) m.classList.add("hidden");});
-function detectCountry(n){if(!n) return "🌍 International"; if(n.startsWith("+216")||n.startsWith("216")||(n.length===8&&/^\d+$/.test(n))) return "🇹🇳 Tunisia"; if(n.startsWith("+33")) return "🇫🇷 France"; if(n.startsWith("+91")) return "🇮🇳 India"; if(n.startsWith("+49")) return "🇩🇪 Germany"; if(n.startsWith("+1")) return "🇺🇸 USA"; if(n.startsWith("+44")) return "🇬🇧 UK"; if(n.startsWith("+213")) return "🇩🇿 Algeria"; if(n.startsWith("+212")) return "🇲🇦 Morocco"; return "🌍 International";}
+function detectCountry(n){if(!n) return "🌍 "+words[lang].international; if(n.startsWith("+216")||n.startsWith("216")||(n.length===8&&/^\d+$/.test(n))) return "🇹🇳 Tunisia"; if(n.startsWith("+33")) return "🇫🇷 France"; if(n.startsWith("+91")) return "🇮🇳 India"; if(n.startsWith("+49")) return "🇩🇪 Germany"; if(n.startsWith("+1")) return "🇺🇸 USA"; if(n.startsWith("+44")) return "🇬🇧 UK"; if(n.startsWith("+213")) return "🇩🇿 Algeria"; if(n.startsWith("+212")) return "🇲🇦 Morocco"; return "🌍 "+words[lang].international;}
 function toggleKeypad(){document.getElementById("keypad").classList.toggle("hidden");}
 function add(v){input.value+=v;}
 function removeLast(){input.value=input.value.slice(0,-1);}
