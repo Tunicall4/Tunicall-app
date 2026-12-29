@@ -53,7 +53,14 @@
 <div id="history" class="mt-2 space-y-2 overflow-y-auto pb-1"></div>
 </div>
 
-<!-- NAV - ثابت -->
+<!-- NAV - ثابت --><div id="float-bar" class="absolute bottom-[86px] left-0 right-0 flex justify-center z-30 pointer-events-none">
+<div class="pointer-events-auto flex items-center gap-2 bg-white rounded-full px-2.5 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.18)]">
+<button class="w-[46px] h-[46px] rounded-full bg-slate-100 text-[18px]">🕒</button>
+<button class="w-[46px] h-[46px] rounded-full bg-slate-100 text-[18px]">👤</button>
+<button class="w-[46px] h-[46px] rounded-full bg-slate-100 text-[18px]">♡</button>
+<button onclick="toggleKeypad()" class="w-[52px] h-[52px] rounded-[16px] bg-[#0867ED] text-white flex items-center justify-center"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></button>
+</div>
+</div>
 <nav class="shrink-0 bg-white border-t border-slate-100 flex justify-around items-start pt-2 pb-1">
 <button class="flex flex-col items-center gap-0 text-[#0867ED] font-bold"><svg width="24" height="24" viewBox="0 0 24 24" fill="#0867ED"><path d="M12 2L2 12h3v9h6v-6h2v6h6v-9h3z"/></svg><span data-t="home" class="text-[13px]">Home</span><span class="w-12 h-[3px] bg-[#0867ED] rounded-full"></span></button>
 <button onclick="showHistory()" class="flex flex-col items-center gap-0 text-slate-500 font-semibold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg><span data-t="history" class="text-[13px]">History</span></button>
