@@ -104,7 +104,7 @@ const labels={en:"EN",ar:"العربية",fr:"FR",hi:"हिन्दी",de:"DE
 function toggleLangMenu(){document.getElementById("lang-menu").classList.toggle("hidden");}
 document.addEventListener("click",function(e){let m=document.getElementById("lang-menu");let b=document.getElementById("lang-btn");if(m&&!m.classList.contains("hidden")&&!m.contains(e.target)&&!b.contains(e.target))m.classList.add("hidden");});
 function detect(n){if(!n)return"🌍 International";if(n.startsWith("+216")||n.startsWith("216")||(n.length===8&&/^\d+$/.test(n)))return"🇹🇳 Tunisia";if(n.startsWith("+33"))return"🇫🇷 France";if(n.startsWith("+91"))return"🇮🇳 India";if(n.startsWith("+49"))return"🇩🇪 Germany";if(n.startsWith("+1"))return"🇺🇸 USA";if(n.startsWith("+44"))return"🇬🇧 UK";return"🌍 International";}
-function add(v){input.value+=v;}
+function toggleKeypad(){let k=document.getElementById("keypad");let f=document.getElementById("float-bar");let open=k.classList.contains("hidden");k.classList.toggle("hidden");if(open){f.classList.add("hidden")}else{f.classList.remove("hidden")}}
 function removeLast(){input.value=input.value.slice(0,-1);}
 function copyNumber(n){navigator.clipboard.writeText(n).then(()=>alert(words[lang].copied+" : "+n));}
 function deleteOne(n){let h=getH().filter(x=>x.number!==n);localStorage.setItem("tc_history",JSON.stringify(h));render();}
